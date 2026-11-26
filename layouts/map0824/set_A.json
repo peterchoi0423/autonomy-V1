@@ -1,0 +1,3038 @@
+{
+ "name": "ifac_set_A",
+ "map": "map0824_v3 (IFAC)",
+ "raceline": "map0824_v3_waypoints_vprofile_slip10.csv",
+ "start_s": 0.0,
+ "time_limit_s": 20.0,
+ "rules": {
+  "n_obstacles": 3,
+  "size": 0.5,
+  "min_gap_obstacles": 0.5,
+  "min_gap_wall": 0.5,
+  "start_s": 0.0,
+  "start_zone": [
+   -1.0,
+   3.0
+  ]
+ },
+ "selection": "Split the 200 evaluated layouts into fixed benchmark sets of 100, each with the same failure share.",
+ "mppi_reference": {
+  "planner": "teammates' MPPI, config_map0824_rk2_0125.yaml (N=500)",
+  "completed": "91/100",
+  "lap_time_mean": 10.562,
+  "lap_time_std": 0.368,
+  "failed_ids": [
+   8,
+   29,
+   45,
+   81,
+   101,
+   148,
+   160,
+   172,
+   184
+  ]
+ },
+ "layouts": [
+  {
+   "id": 0,
+   "seed": 0,
+   "obstacles": [
+    [
+     26.453,
+     -0.16,
+     0.5,
+     0.5
+    ],
+    [
+     27.775,
+     -0.264,
+     0.5,
+     0.5
+    ],
+    [
+     31.817,
+     -0.213,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.725,
+    "collision": false,
+    "min_clearance": 0.07
+   }
+  },
+  {
+   "id": 1,
+   "seed": 1,
+   "obstacles": [
+    [
+     13.221,
+     0.234,
+     0.5,
+     0.5
+    ],
+    [
+     32.857,
+     0.08,
+     0.5,
+     0.5
+    ],
+    [
+     36.092,
+     -0.138,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.85,
+    "collision": false,
+    "min_clearance": 0.089
+   }
+  },
+  {
+   "id": 2,
+   "seed": 2,
+   "obstacles": [
+    [
+     11.408,
+     0.226,
+     0.5,
+     0.5
+    ],
+    [
+     26.168,
+     -0.276,
+     0.5,
+     0.5
+    ],
+    [
+     35.505,
+     -0.273,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 11.65,
+    "collision": false,
+    "min_clearance": 0.049
+   }
+  },
+  {
+   "id": 5,
+   "seed": 5,
+   "obstacles": [
+    [
+     22.471,
+     -0.033,
+     0.5,
+     0.5
+    ],
+    [
+     28.447,
+     -0.37,
+     0.5,
+     0.5
+    ],
+    [
+     35.103,
+     0.269,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.075,
+    "collision": false,
+    "min_clearance": 0.082
+   }
+  },
+  {
+   "id": 8,
+   "seed": 8,
+   "obstacles": [
+    [
+     4.664,
+     -0.015,
+     0.5,
+     0.5
+    ],
+    [
+     19.094,
+     0.274,
+     0.5,
+     0.5
+    ],
+    [
+     37.932,
+     0.057,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": false,
+    "lap_time": null,
+    "collision": true,
+    "min_clearance": 0.025
+   }
+  },
+  {
+   "id": 11,
+   "seed": 11,
+   "obstacles": [
+    [
+     5.606,
+     0.2,
+     0.5,
+     0.5
+    ],
+    [
+     16.09,
+     -0.273,
+     0.5,
+     0.5
+    ],
+    [
+     41.352,
+     -0.014,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.875,
+    "collision": false,
+    "min_clearance": 0.051
+   }
+  },
+  {
+   "id": 12,
+   "seed": 12,
+   "obstacles": [
+    [
+     4.659,
+     -0.16,
+     0.5,
+     0.5
+    ],
+    [
+     15.257,
+     -0.784,
+     0.5,
+     0.5
+    ],
+    [
+     18.179,
+     0.341,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 9.975,
+    "collision": true,
+    "min_clearance": -0.025
+   }
+  },
+  {
+   "id": 14,
+   "seed": 14,
+   "obstacles": [
+    [
+     27.965,
+     -0.142,
+     0.5,
+     0.5
+    ],
+    [
+     30.643,
+     0.154,
+     0.5,
+     0.5
+    ],
+    [
+     36.235,
+     -0.173,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.65,
+    "collision": false,
+    "min_clearance": 0.052
+   }
+  },
+  {
+   "id": 16,
+   "seed": 16,
+   "obstacles": [
+    [
+     6.759,
+     -0.177,
+     0.5,
+     0.5
+    ],
+    [
+     8.058,
+     -0.103,
+     0.5,
+     0.5
+    ],
+    [
+     24.721,
+     0.024,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.8,
+    "collision": false,
+    "min_clearance": 0.06
+   }
+  },
+  {
+   "id": 17,
+   "seed": 17,
+   "obstacles": [
+    [
+     9.373,
+     0.003,
+     0.5,
+     0.5
+    ],
+    [
+     24.321,
+     0.05,
+     0.5,
+     0.5
+    ],
+    [
+     36.85,
+     -0.264,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.6,
+    "collision": false,
+    "min_clearance": 0.069
+   }
+  },
+  {
+   "id": 24,
+   "seed": 24,
+   "obstacles": [
+    [
+     14.402,
+     -0.318,
+     0.5,
+     0.5
+    ],
+    [
+     25.062,
+     0.004,
+     0.5,
+     0.5
+    ],
+    [
+     38.116,
+     -0.27,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.65,
+    "collision": false,
+    "min_clearance": 0.05
+   }
+  },
+  {
+   "id": 29,
+   "seed": 29,
+   "obstacles": [
+    [
+     17.173,
+     0.144,
+     0.5,
+     0.5
+    ],
+    [
+     22.641,
+     -0.054,
+     0.5,
+     0.5
+    ],
+    [
+     34.366,
+     0.25,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": false,
+    "lap_time": null,
+    "collision": true,
+    "min_clearance": 0.032
+   }
+  },
+  {
+   "id": 31,
+   "seed": 31,
+   "obstacles": [
+    [
+     29.335,
+     0.246,
+     0.5,
+     0.5
+    ],
+    [
+     30.746,
+     -0.366,
+     0.5,
+     0.5
+    ],
+    [
+     39.383,
+     -0.214,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.55,
+    "collision": false,
+    "min_clearance": 0.06
+   }
+  },
+  {
+   "id": 33,
+   "seed": 33,
+   "obstacles": [
+    [
+     8.812,
+     0.029,
+     0.5,
+     0.5
+    ],
+    [
+     32.982,
+     0.081,
+     0.5,
+     0.5
+    ],
+    [
+     39.598,
+     -0.126,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.5,
+    "collision": false,
+    "min_clearance": 0.063
+   }
+  },
+  {
+   "id": 38,
+   "seed": 38,
+   "obstacles": [
+    [
+     21.182,
+     -0.052,
+     0.5,
+     0.5
+    ],
+    [
+     31.413,
+     0.022,
+     0.5,
+     0.5
+    ],
+    [
+     36.415,
+     -0.089,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.575,
+    "collision": false,
+    "min_clearance": 0.077
+   }
+  },
+  {
+   "id": 39,
+   "seed": 39,
+   "obstacles": [
+    [
+     5.925,
+     0.042,
+     0.5,
+     0.5
+    ],
+    [
+     21.877,
+     0.039,
+     0.5,
+     0.5
+    ],
+    [
+     41.004,
+     -0.049,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.475,
+    "collision": false,
+    "min_clearance": 0.044
+   }
+  },
+  {
+   "id": 40,
+   "seed": 40,
+   "obstacles": [
+    [
+     20.742,
+     -0.004,
+     0.5,
+     0.5
+    ],
+    [
+     26.245,
+     -0.299,
+     0.5,
+     0.5
+    ],
+    [
+     31.828,
+     0.11,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 11.125,
+    "collision": false,
+    "min_clearance": 0.068
+   }
+  },
+  {
+   "id": 41,
+   "seed": 41,
+   "obstacles": [
+    [
+     5.493,
+     0.361,
+     0.5,
+     0.5
+    ],
+    [
+     37.024,
+     -0.163,
+     0.5,
+     0.5
+    ],
+    [
+     41.606,
+     0.058,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.375,
+    "collision": false,
+    "min_clearance": 0.071
+   }
+  },
+  {
+   "id": 42,
+   "seed": 42,
+   "obstacles": [
+    [
+     5.586,
+     0.175,
+     0.5,
+     0.5
+    ],
+    [
+     33.749,
+     0.072,
+     0.5,
+     0.5
+    ],
+    [
+     37.44,
+     0.164,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.65,
+    "collision": false,
+    "min_clearance": 0.057
+   }
+  },
+  {
+   "id": 44,
+   "seed": 44,
+   "obstacles": [
+    [
+     5.345,
+     0.057,
+     0.5,
+     0.5
+    ],
+    [
+     7.11,
+     -0.861,
+     0.5,
+     0.5
+    ],
+    [
+     29.552,
+     0.368,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.05,
+    "collision": false,
+    "min_clearance": 0.076
+   }
+  },
+  {
+   "id": 45,
+   "seed": 45,
+   "obstacles": [
+    [
+     22.249,
+     0.144,
+     0.5,
+     0.5
+    ],
+    [
+     24.992,
+     0.021,
+     0.5,
+     0.5
+    ],
+    [
+     33.299,
+     0.285,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": false,
+    "lap_time": null,
+    "collision": true,
+    "min_clearance": 0.0
+   }
+  },
+  {
+   "id": 46,
+   "seed": 46,
+   "obstacles": [
+    [
+     11.886,
+     0.472,
+     0.5,
+     0.5
+    ],
+    [
+     27.438,
+     0.041,
+     0.5,
+     0.5
+    ],
+    [
+     39.489,
+     -0.233,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.5,
+    "collision": false,
+    "min_clearance": 0.063
+   }
+  },
+  {
+   "id": 48,
+   "seed": 48,
+   "obstacles": [
+    [
+     22.405,
+     0.112,
+     0.5,
+     0.5
+    ],
+    [
+     25.72,
+     -0.25,
+     0.5,
+     0.5
+    ],
+    [
+     33.651,
+     -0.114,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.3,
+    "collision": false,
+    "min_clearance": 0.071
+   }
+  },
+  {
+   "id": 53,
+   "seed": 53,
+   "obstacles": [
+    [
+     4.571,
+     0.076,
+     0.5,
+     0.5
+    ],
+    [
+     12.725,
+     0.436,
+     0.5,
+     0.5
+    ],
+    [
+     35.724,
+     0.058,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 11.25,
+    "collision": false,
+    "min_clearance": 0.05
+   }
+  },
+  {
+   "id": 57,
+   "seed": 57,
+   "obstacles": [
+    [
+     12.684,
+     0.456,
+     0.5,
+     0.5
+    ],
+    [
+     23.981,
+     0.07,
+     0.5,
+     0.5
+    ],
+    [
+     36.682,
+     -0.19,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 11.2,
+    "collision": false,
+    "min_clearance": 0.056
+   }
+  },
+  {
+   "id": 58,
+   "seed": 58,
+   "obstacles": [
+    [
+     13.475,
+     0.819,
+     0.5,
+     0.5
+    ],
+    [
+     36.882,
+     -0.29,
+     0.5,
+     0.5
+    ],
+    [
+     41.449,
+     -0.093,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.25,
+    "collision": false,
+    "min_clearance": 0.089
+   }
+  },
+  {
+   "id": 59,
+   "seed": 59,
+   "obstacles": [
+    [
+     5.099,
+     0.064,
+     0.5,
+     0.5
+    ],
+    [
+     18.588,
+     0.454,
+     0.5,
+     0.5
+    ],
+    [
+     35.042,
+     -0.231,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.4,
+    "collision": false,
+    "min_clearance": 0.058
+   }
+  },
+  {
+   "id": 69,
+   "seed": 69,
+   "obstacles": [
+    [
+     20.782,
+     0.128,
+     0.5,
+     0.5
+    ],
+    [
+     25.307,
+     -0.028,
+     0.5,
+     0.5
+    ],
+    [
+     37.717,
+     0.309,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.4,
+    "collision": false,
+    "min_clearance": 0.063
+   }
+  },
+  {
+   "id": 70,
+   "seed": 70,
+   "obstacles": [
+    [
+     31.272,
+     -0.28,
+     0.5,
+     0.5
+    ],
+    [
+     32.283,
+     -0.013,
+     0.5,
+     0.5
+    ],
+    [
+     34.198,
+     -0.052,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.075,
+    "collision": false,
+    "min_clearance": 0.081
+   }
+  },
+  {
+   "id": 73,
+   "seed": 73,
+   "obstacles": [
+    [
+     21.482,
+     -0.024,
+     0.5,
+     0.5
+    ],
+    [
+     33.674,
+     -0.03,
+     0.5,
+     0.5
+    ],
+    [
+     37.269,
+     -0.286,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.45,
+    "collision": false,
+    "min_clearance": 0.045
+   }
+  },
+  {
+   "id": 75,
+   "seed": 75,
+   "obstacles": [
+    [
+     17.5,
+     0.35,
+     0.5,
+     0.5
+    ],
+    [
+     35.819,
+     0.116,
+     0.5,
+     0.5
+    ],
+    [
+     40.691,
+     -0.038,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.25,
+    "collision": false,
+    "min_clearance": 0.06
+   }
+  },
+  {
+   "id": 76,
+   "seed": 76,
+   "obstacles": [
+    [
+     9.733,
+     -0.024,
+     0.5,
+     0.5
+    ],
+    [
+     14.17,
+     -0.543,
+     0.5,
+     0.5
+    ],
+    [
+     29.756,
+     0.278,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.575,
+    "collision": false,
+    "min_clearance": 0.051
+   }
+  },
+  {
+   "id": 77,
+   "seed": 77,
+   "obstacles": [
+    [
+     13.897,
+     -0.326,
+     0.5,
+     0.5
+    ],
+    [
+     33.082,
+     0.139,
+     0.5,
+     0.5
+    ],
+    [
+     34.271,
+     0.215,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.275,
+    "collision": false,
+    "min_clearance": 0.049
+   }
+  },
+  {
+   "id": 80,
+   "seed": 80,
+   "obstacles": [
+    [
+     27.826,
+     0.033,
+     0.5,
+     0.5
+    ],
+    [
+     32.498,
+     -0.191,
+     0.5,
+     0.5
+    ],
+    [
+     36.759,
+     -0.218,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.5,
+    "collision": false,
+    "min_clearance": 0.067
+   }
+  },
+  {
+   "id": 81,
+   "seed": 81,
+   "obstacles": [
+    [
+     17.506,
+     0.252,
+     0.5,
+     0.5
+    ],
+    [
+     33.293,
+     -0.116,
+     0.5,
+     0.5
+    ],
+    [
+     39.77,
+     0.064,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": false,
+    "lap_time": null,
+    "collision": true,
+    "min_clearance": -0.025
+   }
+  },
+  {
+   "id": 86,
+   "seed": 86,
+   "obstacles": [
+    [
+     14.932,
+     -0.692,
+     0.5,
+     0.5
+    ],
+    [
+     17.619,
+     0.218,
+     0.5,
+     0.5
+    ],
+    [
+     26.843,
+     -0.288,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.05,
+    "collision": false,
+    "min_clearance": 0.044
+   }
+  },
+  {
+   "id": 89,
+   "seed": 89,
+   "obstacles": [
+    [
+     23.55,
+     0.123,
+     0.5,
+     0.5
+    ],
+    [
+     33.935,
+     0.387,
+     0.5,
+     0.5
+    ],
+    [
+     38.919,
+     0.144,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.3,
+    "collision": false,
+    "min_clearance": 0.062
+   }
+  },
+  {
+   "id": 91,
+   "seed": 91,
+   "obstacles": [
+    [
+     12.394,
+     0.647,
+     0.5,
+     0.5
+    ],
+    [
+     17.371,
+     0.266,
+     0.5,
+     0.5
+    ],
+    [
+     35.727,
+     -0.177,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.3,
+    "collision": false,
+    "min_clearance": 0.068
+   }
+  },
+  {
+   "id": 94,
+   "seed": 94,
+   "obstacles": [
+    [
+     14.366,
+     -0.561,
+     0.5,
+     0.5
+    ],
+    [
+     20.648,
+     0.007,
+     0.5,
+     0.5
+    ],
+    [
+     38.079,
+     -0.212,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.475,
+    "collision": false,
+    "min_clearance": 0.053
+   }
+  },
+  {
+   "id": 95,
+   "seed": 95,
+   "obstacles": [
+    [
+     9.862,
+     -0.013,
+     0.5,
+     0.5
+    ],
+    [
+     17.894,
+     0.319,
+     0.5,
+     0.5
+    ],
+    [
+     23.61,
+     0.117,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 11.25,
+    "collision": false,
+    "min_clearance": 0.088
+   }
+  },
+  {
+   "id": 97,
+   "seed": 97,
+   "obstacles": [
+    [
+     7.847,
+     -0.156,
+     0.5,
+     0.5
+    ],
+    [
+     15.264,
+     -0.508,
+     0.5,
+     0.5
+    ],
+    [
+     29.402,
+     0.273,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.9,
+    "collision": false,
+    "min_clearance": 0.065
+   }
+  },
+  {
+   "id": 98,
+   "seed": 98,
+   "obstacles": [
+    [
+     3.783,
+     -0.679,
+     0.5,
+     0.5
+    ],
+    [
+     12.666,
+     0.482,
+     0.5,
+     0.5
+    ],
+    [
+     29.06,
+     0.228,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 11.175,
+    "collision": false,
+    "min_clearance": 0.069
+   }
+  },
+  {
+   "id": 99,
+   "seed": 99,
+   "obstacles": [
+    [
+     12.505,
+     0.536,
+     0.5,
+     0.5
+    ],
+    [
+     22.066,
+     0.063,
+     0.5,
+     0.5
+    ],
+    [
+     26.813,
+     -0.166,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.625,
+    "collision": false,
+    "min_clearance": 0.066
+   }
+  },
+  {
+   "id": 100,
+   "seed": 100,
+   "obstacles": [
+    [
+     27.44,
+     -0.067,
+     0.5,
+     0.5
+    ],
+    [
+     36.41,
+     -0.03,
+     0.5,
+     0.5
+    ],
+    [
+     42.457,
+     0.061,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.575,
+    "collision": false,
+    "min_clearance": 0.081
+   }
+  },
+  {
+   "id": 101,
+   "seed": 101,
+   "obstacles": [
+    [
+     34.222,
+     0.274,
+     0.5,
+     0.5
+    ],
+    [
+     37.908,
+     0.034,
+     0.5,
+     0.5
+    ],
+    [
+     41.143,
+     -0.128,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": false,
+    "lap_time": null,
+    "collision": true,
+    "min_clearance": 0.032
+   }
+  },
+  {
+   "id": 102,
+   "seed": 102,
+   "obstacles": [
+    [
+     6.976,
+     -0.497,
+     0.5,
+     0.5
+    ],
+    [
+     35.924,
+     -0.186,
+     0.5,
+     0.5
+    ],
+    [
+     38.868,
+     0.726,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 11.05,
+    "collision": false,
+    "min_clearance": 0.068
+   }
+  },
+  {
+   "id": 106,
+   "seed": 106,
+   "obstacles": [
+    [
+     5.354,
+     0.163,
+     0.5,
+     0.5
+    ],
+    [
+     14.198,
+     -0.705,
+     0.5,
+     0.5
+    ],
+    [
+     42.52,
+     -0.121,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.2,
+    "collision": false,
+    "min_clearance": 0.054
+   }
+  },
+  {
+   "id": 107,
+   "seed": 107,
+   "obstacles": [
+    [
+     7.291,
+     -0.295,
+     0.5,
+     0.5
+    ],
+    [
+     21.922,
+     0.092,
+     0.5,
+     0.5
+    ],
+    [
+     28.28,
+     -0.22,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.675,
+    "collision": false,
+    "min_clearance": 0.068
+   }
+  },
+  {
+   "id": 108,
+   "seed": 108,
+   "obstacles": [
+    [
+     5.141,
+     0.069,
+     0.5,
+     0.5
+    ],
+    [
+     23.229,
+     -0.04,
+     0.5,
+     0.5
+    ],
+    [
+     37.326,
+     0.087,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.0,
+    "collision": true,
+    "min_clearance": -0.025
+   }
+  },
+  {
+   "id": 109,
+   "seed": 109,
+   "obstacles": [
+    [
+     6.604,
+     -0.268,
+     0.5,
+     0.5
+    ],
+    [
+     23.71,
+     0.113,
+     0.5,
+     0.5
+    ],
+    [
+     32.707,
+     -0.07,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 11.325,
+    "collision": false,
+    "min_clearance": 0.072
+   }
+  },
+  {
+   "id": 111,
+   "seed": 111,
+   "obstacles": [
+    [
+     14.751,
+     -0.384,
+     0.5,
+     0.5
+    ],
+    [
+     22.063,
+     0.091,
+     0.5,
+     0.5
+    ],
+    [
+     33.471,
+     -0.182,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.3,
+    "collision": false,
+    "min_clearance": 0.082
+   }
+  },
+  {
+   "id": 112,
+   "seed": 112,
+   "obstacles": [
+    [
+     3.355,
+     -0.323,
+     0.5,
+     0.5
+    ],
+    [
+     13.644,
+     0.43,
+     0.5,
+     0.5
+    ],
+    [
+     36.066,
+     -0.21,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.275,
+    "collision": false,
+    "min_clearance": 0.071
+   }
+  },
+  {
+   "id": 114,
+   "seed": 114,
+   "obstacles": [
+    [
+     18.965,
+     0.333,
+     0.5,
+     0.5
+    ],
+    [
+     26.525,
+     -0.216,
+     0.5,
+     0.5
+    ],
+    [
+     31.74,
+     -0.232,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.575,
+    "collision": false,
+    "min_clearance": 0.083
+   }
+  },
+  {
+   "id": 115,
+   "seed": 115,
+   "obstacles": [
+    [
+     23.729,
+     0.111,
+     0.5,
+     0.5
+    ],
+    [
+     27.281,
+     -0.162,
+     0.5,
+     0.5
+    ],
+    [
+     30.626,
+     -0.053,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.925,
+    "collision": false,
+    "min_clearance": 0.064
+   }
+  },
+  {
+   "id": 118,
+   "seed": 118,
+   "obstacles": [
+    [
+     3.187,
+     -0.014,
+     0.5,
+     0.5
+    ],
+    [
+     12.103,
+     0.307,
+     0.5,
+     0.5
+    ],
+    [
+     40.583,
+     0.022,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 11.075,
+    "collision": false,
+    "min_clearance": 0.085
+   }
+  },
+  {
+   "id": 119,
+   "seed": 119,
+   "obstacles": [
+    [
+     8.624,
+     0.051,
+     0.5,
+     0.5
+    ],
+    [
+     35.714,
+     -0.272,
+     0.5,
+     0.5
+    ],
+    [
+     41.697,
+     0.035,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.625,
+    "collision": false,
+    "min_clearance": 0.051
+   }
+  },
+  {
+   "id": 121,
+   "seed": 121,
+   "obstacles": [
+    [
+     25.883,
+     -0.203,
+     0.5,
+     0.5
+    ],
+    [
+     27.594,
+     -0.224,
+     0.5,
+     0.5
+    ],
+    [
+     35.942,
+     -0.04,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.775,
+    "collision": false,
+    "min_clearance": 0.07
+   }
+  },
+  {
+   "id": 123,
+   "seed": 123,
+   "obstacles": [
+    [
+     7.67,
+     -0.208,
+     0.5,
+     0.5
+    ],
+    [
+     22.368,
+     -0.029,
+     0.5,
+     0.5
+    ],
+    [
+     40.263,
+     -0.214,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.95,
+    "collision": false,
+    "min_clearance": 0.057
+   }
+  },
+  {
+   "id": 125,
+   "seed": 125,
+   "obstacles": [
+    [
+     4.393,
+     0.073,
+     0.5,
+     0.5
+    ],
+    [
+     34.289,
+     0.513,
+     0.5,
+     0.5
+    ],
+    [
+     37.141,
+     -0.073,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.375,
+    "collision": false,
+    "min_clearance": 0.062
+   }
+  },
+  {
+   "id": 126,
+   "seed": 126,
+   "obstacles": [
+    [
+     4.534,
+     -0.084,
+     0.5,
+     0.5
+    ],
+    [
+     7.81,
+     -0.506,
+     0.5,
+     0.5
+    ],
+    [
+     34.0,
+     -0.152,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.0,
+    "collision": false,
+    "min_clearance": 0.065
+   }
+  },
+  {
+   "id": 128,
+   "seed": 128,
+   "obstacles": [
+    [
+     3.475,
+     -0.274,
+     0.5,
+     0.5
+    ],
+    [
+     18.906,
+     0.298,
+     0.5,
+     0.5
+    ],
+    [
+     28.744,
+     -0.04,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.575,
+    "collision": false,
+    "min_clearance": 0.072
+   }
+  },
+  {
+   "id": 136,
+   "seed": 136,
+   "obstacles": [
+    [
+     5.079,
+     0.057,
+     0.5,
+     0.5
+    ],
+    [
+     36.453,
+     -0.075,
+     0.5,
+     0.5
+    ],
+    [
+     41.233,
+     -0.186,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.35,
+    "collision": false,
+    "min_clearance": 0.062
+   }
+  },
+  {
+   "id": 138,
+   "seed": 138,
+   "obstacles": [
+    [
+     3.526,
+     -0.238,
+     0.5,
+     0.5
+    ],
+    [
+     28.329,
+     -0.478,
+     0.5,
+     0.5
+    ],
+    [
+     37.657,
+     0.154,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.475,
+    "collision": false,
+    "min_clearance": 0.067
+   }
+  },
+  {
+   "id": 143,
+   "seed": 143,
+   "obstacles": [
+    [
+     15.253,
+     -0.457,
+     0.5,
+     0.5
+    ],
+    [
+     22.049,
+     0.08,
+     0.5,
+     0.5
+    ],
+    [
+     30.863,
+     0.159,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.4,
+    "collision": false,
+    "min_clearance": 0.066
+   }
+  },
+  {
+   "id": 144,
+   "seed": 144,
+   "obstacles": [
+    [
+     8.036,
+     -0.232,
+     0.5,
+     0.5
+    ],
+    [
+     34.569,
+     -0.251,
+     0.5,
+     0.5
+    ],
+    [
+     41.054,
+     0.024,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.775,
+    "collision": false,
+    "min_clearance": 0.06
+   }
+  },
+  {
+   "id": 147,
+   "seed": 147,
+   "obstacles": [
+    [
+     4.362,
+     -0.018,
+     0.5,
+     0.5
+    ],
+    [
+     27.603,
+     -0.082,
+     0.5,
+     0.5
+    ],
+    [
+     33.811,
+     -0.037,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.925,
+    "collision": false,
+    "min_clearance": 0.067
+   }
+  },
+  {
+   "id": 148,
+   "seed": 148,
+   "obstacles": [
+    [
+     27.796,
+     -0.1,
+     0.5,
+     0.5
+    ],
+    [
+     32.209,
+     0.137,
+     0.5,
+     0.5
+    ],
+    [
+     37.496,
+     -0.221,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": false,
+    "lap_time": null,
+    "collision": true,
+    "min_clearance": -0.007
+   }
+  },
+  {
+   "id": 149,
+   "seed": 149,
+   "obstacles": [
+    [
+     30.266,
+     -0.189,
+     0.5,
+     0.5
+    ],
+    [
+     37.162,
+     -0.311,
+     0.5,
+     0.5
+    ],
+    [
+     41.538,
+     0.035,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.225,
+    "collision": false,
+    "min_clearance": 0.051
+   }
+  },
+  {
+   "id": 152,
+   "seed": 152,
+   "obstacles": [
+    [
+     8.382,
+     -0.053,
+     0.5,
+     0.5
+    ],
+    [
+     23.637,
+     0.078,
+     0.5,
+     0.5
+    ],
+    [
+     39.783,
+     -0.083,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.7,
+    "collision": false,
+    "min_clearance": 0.053
+   }
+  },
+  {
+   "id": 153,
+   "seed": 153,
+   "obstacles": [
+    [
+     3.474,
+     -0.039,
+     0.5,
+     0.5
+    ],
+    [
+     40.779,
+     -0.118,
+     0.5,
+     0.5
+    ],
+    [
+     42.414,
+     -0.084,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.55,
+    "collision": false,
+    "min_clearance": 0.058
+   }
+  },
+  {
+   "id": 154,
+   "seed": 154,
+   "obstacles": [
+    [
+     32.45,
+     -0.135,
+     0.5,
+     0.5
+    ],
+    [
+     37.262,
+     -0.083,
+     0.5,
+     0.5
+    ],
+    [
+     39.561,
+     -0.259,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.25,
+    "collision": false,
+    "min_clearance": 0.066
+   }
+  },
+  {
+   "id": 156,
+   "seed": 156,
+   "obstacles": [
+    [
+     5.488,
+     0.385,
+     0.5,
+     0.5
+    ],
+    [
+     16.614,
+     -0.021,
+     0.5,
+     0.5
+    ],
+    [
+     40.659,
+     -0.038,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.725,
+    "collision": false,
+    "min_clearance": 0.048
+   }
+  },
+  {
+   "id": 158,
+   "seed": 158,
+   "obstacles": [
+    [
+     25.947,
+     -0.361,
+     0.5,
+     0.5
+    ],
+    [
+     32.945,
+     -0.219,
+     0.5,
+     0.5
+    ],
+    [
+     42.259,
+     0.115,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.35,
+    "collision": false,
+    "min_clearance": 0.08
+   }
+  },
+  {
+   "id": 159,
+   "seed": 159,
+   "obstacles": [
+    [
+     7.052,
+     -0.87,
+     0.5,
+     0.5
+    ],
+    [
+     19.931,
+     0.129,
+     0.5,
+     0.5
+    ],
+    [
+     35.318,
+     0.082,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.125,
+    "collision": false,
+    "min_clearance": 0.052
+   }
+  },
+  {
+   "id": 160,
+   "seed": 160,
+   "obstacles": [
+    [
+     15.533,
+     -0.5,
+     0.5,
+     0.5
+    ],
+    [
+     24.184,
+     0.075,
+     0.5,
+     0.5
+    ],
+    [
+     27.614,
+     -0.187,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": false,
+    "lap_time": null,
+    "collision": true,
+    "min_clearance": -0.025
+   }
+  },
+  {
+   "id": 161,
+   "seed": 161,
+   "obstacles": [
+    [
+     20.434,
+     0.096,
+     0.5,
+     0.5
+    ],
+    [
+     34.537,
+     -0.095,
+     0.5,
+     0.5
+    ],
+    [
+     41.651,
+     0.028,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.15,
+    "collision": false,
+    "min_clearance": 0.046
+   }
+  },
+  {
+   "id": 162,
+   "seed": 162,
+   "obstacles": [
+    [
+     21.546,
+     0.007,
+     0.5,
+     0.5
+    ],
+    [
+     26.715,
+     -0.176,
+     0.5,
+     0.5
+    ],
+    [
+     28.119,
+     0.039,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 11.0,
+    "collision": false,
+    "min_clearance": 0.064
+   }
+  },
+  {
+   "id": 164,
+   "seed": 164,
+   "obstacles": [
+    [
+     14.734,
+     -0.585,
+     0.5,
+     0.5
+    ],
+    [
+     28.732,
+     0.189,
+     0.5,
+     0.5
+    ],
+    [
+     32.395,
+     -0.025,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.425,
+    "collision": false,
+    "min_clearance": 0.058
+   }
+  },
+  {
+   "id": 165,
+   "seed": 165,
+   "obstacles": [
+    [
+     20.175,
+     0.086,
+     0.5,
+     0.5
+    ],
+    [
+     29.849,
+     0.096,
+     0.5,
+     0.5
+    ],
+    [
+     37.443,
+     -0.298,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.45,
+    "collision": false,
+    "min_clearance": 0.062
+   }
+  },
+  {
+   "id": 166,
+   "seed": 166,
+   "obstacles": [
+    [
+     20.527,
+     0.108,
+     0.5,
+     0.5
+    ],
+    [
+     31.232,
+     -0.293,
+     0.5,
+     0.5
+    ],
+    [
+     41.092,
+     -0.029,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.1,
+    "collision": false,
+    "min_clearance": 0.048
+   }
+  },
+  {
+   "id": 167,
+   "seed": 167,
+   "obstacles": [
+    [
+     5.043,
+     0.217,
+     0.5,
+     0.5
+    ],
+    [
+     34.728,
+     -0.006,
+     0.5,
+     0.5
+    ],
+    [
+     40.111,
+     -0.182,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.375,
+    "collision": false,
+    "min_clearance": 0.064
+   }
+  },
+  {
+   "id": 169,
+   "seed": 169,
+   "obstacles": [
+    [
+     20.778,
+     0.111,
+     0.5,
+     0.5
+    ],
+    [
+     34.137,
+     0.382,
+     0.5,
+     0.5
+    ],
+    [
+     39.705,
+     -0.117,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.125,
+    "collision": false,
+    "min_clearance": 0.071
+   }
+  },
+  {
+   "id": 170,
+   "seed": 170,
+   "obstacles": [
+    [
+     3.476,
+     -0.498,
+     0.5,
+     0.5
+    ],
+    [
+     28.739,
+     0.125,
+     0.5,
+     0.5
+    ],
+    [
+     35.549,
+     -0.165,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.475,
+    "collision": false,
+    "min_clearance": 0.064
+   }
+  },
+  {
+   "id": 171,
+   "seed": 171,
+   "obstacles": [
+    [
+     4.469,
+     0.082,
+     0.5,
+     0.5
+    ],
+    [
+     17.135,
+     0.153,
+     0.5,
+     0.5
+    ],
+    [
+     35.819,
+     -0.047,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.6,
+    "collision": false,
+    "min_clearance": 0.048
+   }
+  },
+  {
+   "id": 172,
+   "seed": 172,
+   "obstacles": [
+    [
+     7.423,
+     -0.207,
+     0.5,
+     0.5
+    ],
+    [
+     18.379,
+     0.42,
+     0.5,
+     0.5
+    ],
+    [
+     20.718,
+     -0.001,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": false,
+    "lap_time": null,
+    "collision": true,
+    "min_clearance": -0.025
+   }
+  },
+  {
+   "id": 173,
+   "seed": 173,
+   "obstacles": [
+    [
+     12.213,
+     0.444,
+     0.5,
+     0.5
+    ],
+    [
+     14.723,
+     -0.437,
+     0.5,
+     0.5
+    ],
+    [
+     34.628,
+     -0.114,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 11.25,
+    "collision": false,
+    "min_clearance": 0.07
+   }
+  },
+  {
+   "id": 177,
+   "seed": 177,
+   "obstacles": [
+    [
+     21.192,
+     -0.031,
+     0.5,
+     0.5
+    ],
+    [
+     25.852,
+     -0.339,
+     0.5,
+     0.5
+    ],
+    [
+     35.792,
+     -0.253,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 11.35,
+    "collision": false,
+    "min_clearance": 0.065
+   }
+  },
+  {
+   "id": 179,
+   "seed": 179,
+   "obstacles": [
+    [
+     3.536,
+     -0.196,
+     0.5,
+     0.5
+    ],
+    [
+     32.023,
+     -0.238,
+     0.5,
+     0.5
+    ],
+    [
+     40.624,
+     -0.091,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.625,
+    "collision": false,
+    "min_clearance": 0.062
+   }
+  },
+  {
+   "id": 180,
+   "seed": 180,
+   "obstacles": [
+    [
+     7.751,
+     -0.37,
+     0.5,
+     0.5
+    ],
+    [
+     25.119,
+     0.043,
+     0.5,
+     0.5
+    ],
+    [
+     37.487,
+     -0.235,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 11.275,
+    "collision": false,
+    "min_clearance": 0.037
+   }
+  },
+  {
+   "id": 181,
+   "seed": 181,
+   "obstacles": [
+    [
+     19.59,
+     0.186,
+     0.5,
+     0.5
+    ],
+    [
+     34.284,
+     0.248,
+     0.5,
+     0.5
+    ],
+    [
+     38.611,
+     0.558,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 11.175,
+    "collision": false,
+    "min_clearance": 0.057
+   }
+  },
+  {
+   "id": 182,
+   "seed": 182,
+   "obstacles": [
+    [
+     7.238,
+     -0.84,
+     0.5,
+     0.5
+    ],
+    [
+     20.716,
+     -0.023,
+     0.5,
+     0.5
+    ],
+    [
+     34.389,
+     -0.039,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.425,
+    "collision": false,
+    "min_clearance": 0.079
+   }
+  },
+  {
+   "id": 184,
+   "seed": 184,
+   "obstacles": [
+    [
+     17.072,
+     0.126,
+     0.5,
+     0.5
+    ],
+    [
+     34.987,
+     -0.13,
+     0.5,
+     0.5
+    ],
+    [
+     38.374,
+     0.674,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": false,
+    "lap_time": null,
+    "collision": true,
+    "min_clearance": 0.007
+   }
+  },
+  {
+   "id": 185,
+   "seed": 185,
+   "obstacles": [
+    [
+     9.575,
+     0.023,
+     0.5,
+     0.5
+    ],
+    [
+     14.069,
+     -0.774,
+     0.5,
+     0.5
+    ],
+    [
+     30.773,
+     -0.339,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.2,
+    "collision": false,
+    "min_clearance": 0.052
+   }
+  },
+  {
+   "id": 188,
+   "seed": 188,
+   "obstacles": [
+    [
+     4.191,
+     -0.058,
+     0.5,
+     0.5
+    ],
+    [
+     31.566,
+     -0.077,
+     0.5,
+     0.5
+    ],
+    [
+     36.518,
+     0.008,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.525,
+    "collision": false,
+    "min_clearance": 0.058
+   }
+  },
+  {
+   "id": 189,
+   "seed": 189,
+   "obstacles": [
+    [
+     20.078,
+     0.148,
+     0.5,
+     0.5
+    ],
+    [
+     31.007,
+     -0.209,
+     0.5,
+     0.5
+    ],
+    [
+     39.935,
+     -0.066,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.175,
+    "collision": false,
+    "min_clearance": 0.046
+   }
+  },
+  {
+   "id": 190,
+   "seed": 190,
+   "obstacles": [
+    [
+     4.858,
+     0.073,
+     0.5,
+     0.5
+    ],
+    [
+     21.651,
+     0.03,
+     0.5,
+     0.5
+    ],
+    [
+     28.401,
+     -0.331,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.35,
+    "collision": true,
+    "min_clearance": 0.0
+   }
+  },
+  {
+   "id": 193,
+   "seed": 193,
+   "obstacles": [
+    [
+     22.065,
+     -0.038,
+     0.5,
+     0.5
+    ],
+    [
+     30.689,
+     -0.429,
+     0.5,
+     0.5
+    ],
+    [
+     38.718,
+     0.973,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.2,
+    "collision": false,
+    "min_clearance": 0.062
+   }
+  },
+  {
+   "id": 194,
+   "seed": 194,
+   "obstacles": [
+    [
+     23.449,
+     0.116,
+     0.5,
+     0.5
+    ],
+    [
+     33.422,
+     0.162,
+     0.5,
+     0.5
+    ],
+    [
+     41.118,
+     -0.114,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.425,
+    "collision": false,
+    "min_clearance": 0.064
+   }
+  },
+  {
+   "id": 196,
+   "seed": 196,
+   "obstacles": [
+    [
+     3.393,
+     -0.428,
+     0.5,
+     0.5
+    ],
+    [
+     38.462,
+     0.291,
+     0.5,
+     0.5
+    ],
+    [
+     40.563,
+     -0.021,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.15,
+    "collision": false,
+    "min_clearance": 0.077
+   }
+  },
+  {
+   "id": 198,
+   "seed": 198,
+   "obstacles": [
+    [
+     3.809,
+     -0.415,
+     0.5,
+     0.5
+    ],
+    [
+     27.721,
+     -0.235,
+     0.5,
+     0.5
+    ],
+    [
+     34.823,
+     0.349,
+     0.5,
+     0.5
+    ]
+   ],
+   "mppi_result": {
+    "completed": true,
+    "lap_time": 10.525,
+    "collision": false,
+    "min_clearance": 0.057
+   }
+  }
+ ]
+}
