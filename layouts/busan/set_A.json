@@ -1,9 +1,9 @@
 {
  "name": "ifac_set_A",
- "map": "map0824_v3 (IFAC)",
- "raceline": "map0824_v3_waypoints_vprofile_slip10.csv",
+ "map": "busan (IFAC map, formerly map0824_v3)",
+ "raceline": "maps/busan/waypoint_busan.csv",
  "start_s": 0.0,
- "time_limit_s": 20.0,
+ "time_limit_s": 23.2,
  "rules": {
   "n_obstacles": 3,
   "size": 0.5,
