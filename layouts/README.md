@@ -28,7 +28,7 @@ clearance 0.05 m) never joins two of them, so every layout leaves a passage next
 | `obstacles_config` | `[[s, d, 0.5, 0.5], ...]`, pastes into `scenario.obstacles` of the planner config |
 | `v1_*` (busan only) | V1 MPPI result (N = 500, seed 0, standing start at s = 0): 91/100 completed |
 
-s, d refer to `maps/<map>/waypoint_<map>.csv`. If a raceline changes (for example to a CasADi OCP raceline), use x, y,
+s, d refer to `maps/<map>/waypoint.csv`. If a raceline changes (for example to a CasADi OCP raceline), use x, y,
 which stay valid on the map.
 
 Busan set A was selected from 200 generated layouts so that it holds the same failure share as all 200 (V1 failures:

@@ -1,6 +1,6 @@
 {
  "map": "long",
- "waypoints": "waypoint_long.csv",
+ "waypoints": "waypoint.csv",
  "rules": {
   "n_obstacles": 3,
   "size": 0.5,

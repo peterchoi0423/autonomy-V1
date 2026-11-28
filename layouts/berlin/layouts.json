@@ -1,6 +1,6 @@
 {
  "map": "berlin",
- "waypoints": "waypoint_berlin.csv",
+ "waypoints": "waypoint.csv",
  "rules": {
   "n_obstacles": 3,
   "size": 0.5,

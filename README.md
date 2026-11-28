@@ -18,7 +18,7 @@ within a 25 ms control cycle. This repository holds the shared evaluation maps a
 | flying lap of the csv profile | 8.40 s | 8.571 s | 17.65 s |
 | driving direction | | counter-clockwise | counter-clockwise |
 
-Each map folder has `map.png`, `map_<name>.yaml` (resolution, origin) and `waypoint_<name>.csv`:
+Each map folder has `map.png`, `map.yaml` (resolution, origin) and `waypoint.csv` (same file names in every map folder):
 
 ```
 # s_m; x_m; y_m; psi_rad; kappa_radpm; vx_mps; ax_mps2

@@ -1,7 +1,7 @@
 {
  "name": "ifac_set_A",
  "map": "busan (IFAC map, formerly map0824_v3)",
- "raceline": "maps/busan/waypoint_busan.csv",
+ "raceline": "maps/busan/waypoint.csv",
  "start_s": 0.0,
  "time_limit_s": 23.2,
  "rules": {
