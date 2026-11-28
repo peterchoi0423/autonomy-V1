@@ -34,6 +34,17 @@ VARIANTS = {
     'ocp_noclip': _OCP + ['--no-speed-clip'],                             # ... clip off
     'ocp_x08':    _OCP + ['--no-speed-clip', '--nominal', 'waypoint_nominal_x08.csv'],   # nominal = conservative x0.8
     'ocp_m1':     _OCP + ['--no-speed-clip', '--nominal', 'waypoint_nominal_m1.csv'],    # nominal = conservative -1 m/s
+    # step 0: the split alone on the v2 line (cost / bound = FMTC line, nominal = FMTC path x0.8)
+    'fmtc_x08':   ['--no-speed-clip', '--nominal', 'waypoint_nominal_fmtc_x08.csv'],
+    # ocp_x08 + side locked once the obstacle face and both side walls are seen
+    'ocp_x08_lock': _OCP + ['--no-speed-clip', '--nominal', 'waypoint_nominal_x08.csv', '--lock-side'],
+    # ocp_x08 + teammate's TwoScale MPPI (twoscale_nom.py)
+    'ts_x08':     _OCP + ['--no-speed-clip', '--nominal', 'waypoint_nominal_x08.csv', '--twoscale'],
+    # ocp_x08 + the simulator's 10 ms steering delay modelled in the rollouts
+    'x08_sd':     _OCP + ['--no-speed-clip', '--nominal', 'waypoint_nominal_x08.csv', '--steer-delay', '0.01'],
+    # ocp_x08 + pass-and-keep warm start (passwarm.py): best setting so far
+    'pw5s_x08':   _OCP + ['--no-speed-clip', '--nominal', 'waypoint_nominal_x08.csv', '--pass-warm', '--pw-clear', '0.05',
+                          '--pw-tail', 'coast', '--pw-noise', '0.5', '--pw-sd', '0.05'],
 }
 
 

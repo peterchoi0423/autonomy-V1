@@ -97,6 +97,15 @@ class Driver:
         # ---- 2. decision: static obstacle mode, opponent estimate + overtake groups
         t_mode = time.perf_counter()
         self.modes.add_cells(np.column_stack([ox + (ci[new] + 0.5) * res, oy + (cj[new] + 0.5) * res]))
+        if self.cfg['mode'].get('lock_side', False):     # every beam (angle order): range, hit point, wall / obstacle
+            hx = X + rng * np.cos(psi + self.angles)
+            hy = Y + rng * np.sin(psi + self.angles)
+            hi = ((hx - ox) / res).astype(int)
+            hj = ((hy - oy) / res).astype(int)
+            inb = sel & (hi >= 0) & (hj >= 0) & (hi < self.occ_static.shape[1]) & (hj < self.occ_static.shape[0])
+            typ = np.zeros(len(rng), np.int8)
+            typ[inb] = np.where(self.wall_dist[hj[inb], hi[inb]] > per['wall_assoc'], 2, 1)
+            self.modes.set_scan(rng, hx, hy, typ)
         mode = self.modes.select(s_e, d_e)
         t_mode = (time.perf_counter() - t_mode) * 1e3
         plan_mode, orow, opp_pred = mode, {}, None

@@ -277,6 +277,9 @@ def rollout(x0, U, u_prev, p, N, nsub, h, nblk, ref, i0, edt, ox, oy, eres, body
     if n_opp > 0:
         e_r, e_off, o_r, o_off, o_clr = opt[9], opt[10], opt[11], opt[12], opt[13]
         o_far = e_off + e_r + o_off + o_r + o_clr      # centres farther apart -> provably clear
+    # opt[14] (optional) = steering command delay [s] of the simulator (f1tenth_gym: 2 x 5 ms steer_buffer): during the
+    # first sdel of every prediction step the previous step's steering request still acts (0 = no delay, original)
+    sdel = opt[14] if opt.shape[0] > 14 else 0.0
     has_last = False
     c_last = 0.0
     d_acc = 0.0
@@ -286,6 +289,7 @@ def rollout(x0, U, u_prev, p, N, nsub, h, nblk, ref, i0, edt, ox, oy, eres, body
         b = k // nblk
         dreq, areq = U[b, 0], U[b, 1]
         J_du += ((dreq - pd) / dmax) ** 2 + ((areq - pa) / 6.0) ** 2
+        d_old = pd                              # steering request of the previous step (k = 0: u_prev)
         pd, pa = dreq, areq
         cmin = 1e9
         nk = n_int
@@ -299,10 +303,11 @@ def rollout(x0, U, u_prev, p, N, nsub, h, nblk, ref, i0, edt, ox, oy, eres, body
             while ii < i_need:
                 for q in range(7):
                     xprev[q] = x[q]
+                de = d_old if (ii + 0.5) * hk <= sdel else dreq   # delayed steering request (sdel = 0: dreq)
                 if default_path or (nk == nsub and not rk4 and not kin):
-                    _step(x, dreq, areq, p, hk, k1, k2, xm)
+                    _step(x, de, areq, p, hk, k1, k2, xm)
                 else:
-                    _integ(x, dreq, areq, p, hk, rk4, kin, k1, k2, k3, k4, xm)
+                    _integ(x, de, areq, p, hk, rk4, kin, k1, k2, k3, k4, xm)
                 ii += 1
             wf = j * nk / nsub - (ii - 1)       # position of the check time inside the last step, (0, 1]
             if wf >= 1.0 - 1e-9:
@@ -800,7 +805,8 @@ class SamplingPlanner(SQPPlanner):
                                    1.0 if self.skip_checks else 0.0, math.sqrt(2.0), bmax,
                                    float(n_int), 4.0 if self.integration['method'] == 'rk4' else 2.0,
                                    1.0 if self.integration['model'] == 'kinematic' else 0.0,
-                                   self.integration['fine_below']] + list(self.opp_geom))
+                                   self.integration['fine_below']] + list(self.opp_geom)
+                                  + [float(cfg['planner'].get('steer_delay', 0.0))])
         self.opt_full = self.opt_batch.copy()
         self.opt_full[0] = 0.0                                      # same, but never stop early
         self.opt = self.opt_full.copy()                             # single rollouts (check of the average)

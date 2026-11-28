@@ -29,6 +29,42 @@ class ModeSelector:
         self.half = car_width / 2 + clearance
         self.car_w = car_width
         self.pts = np.zeros((0, 2))
+        self.lock = None            # mode.lock_side: dict(s = obstacle start on the line, side) once fully seen
+        self._scan = None           # (ranges, hit x, hit y, type 0 none / 1 wall / 2 obstacle) of this cycle
+
+    def set_scan(self, rng, hx, hy, typ):
+        """this cycle's LiDAR beams in angle order (index 0 = rightmost), for the lock_side view test."""
+        self._scan = (rng, hx, hy, typ)
+
+    def _edges_seen(self, s_ego, s_lo, s_hi, d_lo, d_hi):
+        """(right, left): is that end of the obstacle's visible face confirmed in this scan? = the first beam past
+        the outermost beam on the obstacle returns from a known WALL farther away than that edge (the beam passes
+        beside the obstacle, the edge is not an occlusion and the wall beside the gap is seen)."""
+        if self._scan is None:
+            return False, False
+        rng, hx, hy, typ = self._scan
+        ob = np.nonzero(typ == 2)[0]
+        if len(ob) == 0:
+            return False, False
+        ref = self.ref
+        _, idx = self.tree.query(np.column_stack([hx[ob], hy[ob]]))
+        dx, dy = hx[ob] - ref.gx[idx], hy[ob] - ref.gy[idx]
+        cy, sy = np.cos(ref.gyaw[idx]), np.sin(ref.gyaw[idx])
+        s_rel = ref.ds_wrap(ref.gs[idx] + dx * cy + dy * sy, s_ego)
+        d = -dx * sy + dy * cy
+        m = 0.15
+        on = (s_rel > s_lo - m) & (s_rel < s_hi + m) & (d > d_lo - m) & (d < d_hi + m)
+        if not on.any():
+            return False, False
+        box = set(ob[on].tolist())
+        beyond = self.c.get('edge_beyond', 0.1)
+
+        def seen(i_edge, step):
+            j = i_edge + step
+            while 0 <= j < len(rng) and j in box:
+                j += step
+            return 0 <= j < len(rng) and typ[j] == 1 and rng[j] > rng[i_edge] + beyond
+        return seen(min(box), -1), seen(max(box), +1)
 
     def add_cells(self, xy):
         if len(xy):
@@ -74,7 +110,27 @@ class ModeSelector:
         wider = 'left' if gap['left'] >= gap['right'] else 'right'
         side, why = wider, 'wider'
         rule = c.get('side_rule', 'wider')
-        if rule in ('closer', 'ego'):
+        # mode.lock_side: once the obstacle's face and the walls on both sides are seen, the side chosen then is kept
+        # until the obstacle is passed (unless that gap drops below car width + 2 x hard clearance)
+        lock_on = c.get('lock_side', False)
+        s0, s1 = float(ref.wrap(s_ego + s_lo)), float(ref.wrap(s_ego + s_hi))   # this cluster along the line
+        lk = self.lock
+        if lock_on and lk is not None and ref.ds_wrap(lk['s1'], s_ego) < -(c['behind_margin'] + 0.1):
+            self.lock = lk = None                                   # its obstacle is behind: forget it
+        # same obstacle = s ranges overlap (the cluster start moves while the obstacle is passed alongside)
+        same = (lk is not None and ref.ds_wrap(s0, lk['s1']) <= 0.3 and ref.ds_wrap(s1, lk['s0']) >= -0.3)
+        locked = lk['side'] if lock_on and same else None
+        if locked:
+            if ref.ds_wrap(s0, lk['s0']) < 0:
+                lk['s0'] = s0
+            if ref.ds_wrap(s1, lk['s1']) > 0:
+                lk['s1'] = s1
+        unlock = ''
+        if locked and gap[locked] < 2.0 * self.half:
+            unlock, locked, self.lock = f'; unlocked ({locked} {gap[locked]:.2f} < {2.0 * self.half:.2f})', None, None
+        if locked:
+            side, why = locked, 'locked'
+        elif rule in ('closer', 'ego'):
             # every gap the car fits through with pass_clearance on both sides counts the same; take the one whose
             # centre is nearer to the raceline (closer: |d_c|) or to the car's current lateral position
             # (ego: |d_c - d_ego|). Neither fits -> the wider gap as before.
@@ -88,9 +144,19 @@ class ModeSelector:
                        if len(ok) == 2 else 'only fitting')
             else:
                 why = f'none fits {need:.2f}, wider'
+        if lock_on and not locked:
+            seen_r, seen_l = self._edges_seen(s_ego, s_lo, s_hi, d_lo, d_hi)
+            if seen_r and seen_l:
+                self.lock = dict(s0=s0, s1=s1, side=side)
+                why += '; LOCK'
+            else:
+                why += f'; view R{int(seen_r)} L{int(seen_l)}'
+            why += unlock
         oth = 'right' if side == 'left' else 'left'
         z1, z2 = s_lo - c['s_margin'], s_hi + c['s_margin']
+        is_locked = bool(lock_on and self.lock is not None and (locked or '; LOCK' in why))
         return dict(name='avoid', zone=(z1 - c['ramp_len'], z1, z2, z2 + c['ramp_len']), d_target=d_c[side],
+                    locked=is_locked,
                     info=f'{side} gap {gap[side]:.2f} m (other {gap[oth]:.2f}; {why}), obstacle at +{s_lo:.1f} m')
 
 

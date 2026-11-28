@@ -48,6 +48,7 @@ planner:
   distance_field: global   # D) whole-map field, walls once + observed obstacles patched (local = old per-cycle window)
   obstacle_dist_cap: 2.0   # obstacle distances are exact up to this value (decisions use < 1 m)
   local_window: 10.0  # half-size of the planner's local distance field [m]
+  steer_delay: 0.0    # [s] steering command delay modelled in the rollouts (run.py --steer-delay; f1tenth_gym: 0.01)
   # nominal_line: waypoint_nominal_x08.csv   # separate sampling centre line + speed profile (file in the map folder);
   #                                          # cost, speed bound and mode frame stay on the reference line (run.py --nominal)
 
@@ -89,6 +90,9 @@ mode:                # driving-mode heuristic for the nominal input (overtake no
                       #   the car's current lateral position; closer = nearest the raceline; wider = always the
                       #   wider gap (previous behaviour)
   pass_clearance: 0.10  # [m] free space required on each side of the car for a gap to count as passable
+  lock_side: false    # true (run.py --lock-side): keep the side chosen when the obstacle face and the walls on both
+                      #   sides are first seen, until the obstacle is passed
+  edge_beyond: 0.1    # [m] lock_side view test: the beam past a face end must hit a known wall this much farther
 
 # opponent:            # second gym agent, driven by follow the gap; examples/mpc_overtake idea for the ego side
 #   gap: 5.0            # start this far ahead of the ego along the raceline [m]

@@ -8,10 +8,10 @@ limit). Obstacles are 0.5 x 0.5 m boxes (or l x w) placed at (s, d) relative to 
 
     cd mppi_dev
     python run.py --obstacles "21.182,-0.052;31.413,0.022;36.415,-0.089" --seed 0          # = v2
-    # separate nominal line: cost / speed bound on the optimal OCP line, sampling centre on the conservative x0.8
-    # line, speed clip off, boxes given on maps/busan/waypoint.csv (the set A frame)
+    # nominal split + pass-and-keep warm start (best setting so far, see README.md):
     python run.py --waypoint waypoint_ocp.csv --obstacle-frame waypoint.csv --nominal waypoint_nominal_x08.csv \
-        --no-speed-clip --obstacles "21.182,-0.052;31.413,0.022;36.415,-0.089" --seed 0
+        --no-speed-clip --pass-warm --pw-clear 0.05 --pw-tail coast --pw-noise 0.5 --pw-sd 0.05 \
+        --obstacles "21.182,-0.052;31.413,0.022;36.415,-0.089" --seed 0
     python run.py --gif run.gif --sim-time 10       # gif / logs / plots -> out/
 (config.yaml = planner settings, see there)
 Per control cycle the ego stack is driver.Driver.step (LiDAR -> obstacle cells / distance field -> mode.py decision
@@ -102,6 +102,34 @@ def main():
                     help='separate nominal line + speed profile (file in the map folder) for the sampling centre; '
                          'cost, speed bound and mode frame stay on --waypoint (sets planner.nominal_line)')
     ap.add_argument('--no-speed-clip', action='store_true', help='sampling.speed_clip off (speed-bound violators are discarded)')
+    ap.add_argument('--twoscale', action='store_true',
+                    help="teammate's TwoScale MPPI (twoscale_nom.py: warm-start group + PP group + other-gap group, "
+                         'braking safety layer); uses the nominal line when --nominal is given')
+    ap.add_argument('--warm-start', action='store_true',
+                    help='textbook warm-started MPPI (warmstart_mppi.py): mean = last applied input sequence shifted, '
+                         'one weighted average over all samples, blocks fixed in absolute time')
+    ap.add_argument('--steer-delay', type=float, default=None, metavar='S',
+                    help='model the simulator steering command delay in the planner rollouts (f1tenth_gym: 0.01 s = '
+                         '2 x 5 ms steer_buffer); sets planner.steer_delay')
+    ap.add_argument('--pass-warm', action='store_true',
+                    help='passwarm.py: once a feasible plan past the obstacle is found (any side), continue it with a '
+                         'textbook warm-started MPPI until the obstacle is passed')
+    ap.add_argument('--pw-clear', type=float, default=None, metavar='C',
+                    help='with --pass-warm: start the warm start only from a passing plan with min clearance >= C [m]')
+    ap.add_argument('--pw-tail', choices=['hold', 'coast'], default='hold',
+                    help='with --pass-warm: appended last step of the shifted plan: hold the last input or (steer, 0)')
+    ap.add_argument('--pw-noise', type=float, default=1.0,
+                    help='with --pass-warm: noise of the warm-started samples = this x the planner noise')
+    ap.add_argument('--pw-sd', type=float, default=None, metavar='S',
+                    help='with --pass-warm: steering noise of the warm-started samples [rad] (overrides --pw-noise for steering)')
+    ap.add_argument('--ws-keep', action='store_true',
+                    help='with --warm-start: keep the shifted last plan unless the new average is feasible and cheaper; '
+                         'no other-gap samples once the side is locked (use with --lock-side)')
+    ap.add_argument('--ts-hold-tail', action='store_true',
+                    help='with --twoscale: warm-start nominal = last plan shifted, last input repeated (no brake step)')
+    ap.add_argument('--lock-side', action='store_true',
+                    help='mode.lock_side on: keep the avoid side chosen when the obstacle face and the walls on both '
+                         'sides were first seen, until the obstacle is passed')
     ap.add_argument('--no-render', action='store_true')
     ap.add_argument('--no-plot', action='store_true')
     ap.add_argument('--sim-time', type=float, default=None)
@@ -131,6 +159,21 @@ def main():
                     help='with --compare-sqp: which planner\'s first input is applied to the car (the other one is '
                          'only computed and drawn). Colours stay: green = sampling, red = SQP')
     a = ap.parse_args()
+    if a.pass_warm:
+        import passwarm
+        passwarm.install()
+        passwarm.ACTIVATE_CLEAR = a.pw_clear
+        passwarm.TAIL = a.pw_tail
+        passwarm.WARM_NOISE = a.pw_noise
+        passwarm.WARM_SD = a.pw_sd
+    if a.warm_start:
+        import warmstart_mppi
+        warmstart_mppi.install()
+        warmstart_mppi.KEEP = a.ws_keep
+    if a.twoscale:
+        import twoscale_nom
+        twoscale_nom.install()
+        twoscale_nom.HOLD_TAIL = a.ts_hold_tail
     global BASE_MAP, WAYPOINTS
     mdir = os.path.join(MAPS, a.map)
     if not os.path.isdir(mdir):
@@ -164,6 +207,10 @@ def main():
         pl['nominal_line'] = os.path.join(mdir, pl['nominal_line'])
     if a.no_speed_clip:
         cfg['sampling']['speed_clip'] = False
+    if a.lock_side:
+        cfg['mode']['lock_side'] = True
+    if a.steer_delay is not None:
+        cfg['planner']['steer_delay'] = a.steer_delay
     if pl.get('nominal_line'):
         print(f"nominal line {os.path.basename(pl['nominal_line'])}, speed_clip {cfg['sampling'].get('speed_clip')}",
               flush=True)
