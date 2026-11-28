@@ -1,0 +1,100 @@
+{"layout": "69", "r": {"t": 20.45, "collision": false, "done": true, "status": {"mppi": 785, "best_sample": 32, "infeasible": 1}, "min_clear": 0.063, "dist": 86.8, "passed": 3, "lap1": 10.5}}
+{"layout": "0", "r": {"t": 21.03, "collision": false, "done": true, "status": {"mppi": 783, "best_sample": 55, "prev_plan": 1, "infeasible": 3}, "min_clear": 0.074, "dist": 86.9, "passed": 3, "lap1": 10.75}}
+{"layout": "73", "r": {"t": 20.87, "collision": false, "done": true, "status": {"mppi": 728, "best_sample": 57, "prev_plan": 28, "infeasible": 22}, "min_clear": 0.075, "dist": 86.8, "passed": 3, "lap1": 10.63}}
+{"layout": "94", "r": {"t": 20.29, "collision": false, "done": true, "status": {"mppi": 742, "best_sample": 29, "prev_plan": 8, "infeasible": 33}, "min_clear": 0.054, "dist": 86.8, "passed": 3, "lap1": 10.48}}
+{"layout": "16", "r": {"t": 50.0, "collision": false, "done": false, "status": {"mppi": 1014, "best_sample": 46, "prev_plan": 914, "infeasible": 26}, "min_clear": 0.063, "dist": 7.4, "passed": 1, "lap1": null}}
+{"layout": "172", "r": {"t": 21.28, "collision": false, "done": true, "status": {"mppi": 759, "best_sample": 48, "prev_plan": 14, "infeasible": 30}, "min_clear": 0.059, "dist": 86.7, "passed": 3, "lap1": 10.88}}
+{"layout": "2", "r": {"t": 19.4, "collision": false, "done": true, "status": {"mppi": 710, "best_sample": 66}, "min_clear": 0.049, "dist": 86.7, "passed": 3, "lap1": 9.98}}
+{"layout": "5", "r": {"t": 19.58, "collision": false, "done": true, "status": {"mppi": 755, "best_sample": 23, "prev_plan": 6}, "min_clear": 0.063, "dist": 86.9, "passed": 3, "lap1": 10.2}}
+{"layout": "1", "r": {"t": 21.07, "collision": false, "done": true, "status": {"mppi": 806, "best_sample": 34, "prev_plan": 2, "infeasible": 1}, "min_clear": 0.049, "dist": 86.8, "passed": 3, "lap1": 10.88}}
+{"layout": "8", "r": {"t": 19.67, "collision": false, "done": true, "status": {"mppi": 743, "best_sample": 44}, "min_clear": 0.054, "dist": 86.8, "passed": 3, "lap1": 9.93}}
+{"layout": "11", "r": {"t": 20.27, "collision": false, "done": true, "status": {"mppi": 741, "best_sample": 59, "prev_plan": 6, "infeasible": 5}, "min_clear": 0.065, "dist": 86.8, "passed": 3, "lap1": 10.48}}
+{"layout": "12", "r": {"t": 20.06, "collision": false, "done": true, "status": {"mppi": 765, "best_sample": 27, "prev_plan": 3, "infeasible": 8}, "min_clear": 0.06, "dist": 86.8, "passed": 3, "lap1": 9.93}}
+{"layout": "14", "r": {"t": 19.54, "collision": false, "done": true, "status": {"mppi": 714, "best_sample": 60, "infeasible": 6, "prev_plan": 2}, "min_clear": 0.061, "dist": 86.8, "passed": 3, "lap1": 10.25}}
+{"layout": "17", "r": {"t": 21.51, "collision": false, "done": true, "status": {"mppi": 766, "best_sample": 46, "prev_plan": 22, "infeasible": 27}, "min_clear": 0.059, "dist": 86.9, "passed": 3, "lap1": 10.98}}
+{"layout": "29", "r": {"t": 20.5, "collision": false, "done": true, "status": {"mppi": 784, "best_sample": 16, "infeasible": 12, "prev_plan": 8}, "min_clear": 0.051, "dist": 86.8, "passed": 3, "lap1": 10.45}}
+{"layout": "24", "r": {"t": 20.27, "collision": false, "done": true, "status": {"mppi": 765, "best_sample": 32, "prev_plan": 4, "infeasible": 10}, "min_clear": 0.05, "dist": 86.8, "passed": 3, "lap1": 10.35}}
+{"layout": "31", "r": {"t": 20.9, "collision": false, "done": true, "status": {"mppi": 783, "best_sample": 36, "prev_plan": 11, "infeasible": 6}, "min_clear": 0.062, "dist": 86.8, "passed": 3, "lap1": 10.75}}
+{"layout": "33", "r": {"t": 20.32, "collision": false, "done": true, "status": {"mppi": 768, "best_sample": 40, "prev_plan": 5}, "min_clear": 0.056, "dist": 86.8, "passed": 3, "lap1": 10.45}}
+{"layout": "38", "r": {"t": 20.43, "collision": false, "done": true, "status": {"mppi": 744, "best_sample": 43, "infeasible": 31}, "min_clear": 0.041, "dist": 86.9, "passed": 3, "lap1": 10.55}}
+{"layout": "39", "r": {"t": 20.76, "collision": false, "done": true, "status": {"mppi": 732, "best_sample": 73, "infeasible": 12, "prev_plan": 14}, "min_clear": 0.061, "dist": 86.9, "passed": 3, "lap1": 10.75}}
+{"layout": "40", "r": {"t": 20.84, "collision": false, "done": true, "status": {"mppi": 750, "best_sample": 67, "infeasible": 15, "prev_plan": 2}, "min_clear": 0.066, "dist": 86.9, "passed": 3, "lap1": 10.3}}
+{"layout": "42", "r": {"t": 20.05, "collision": false, "done": true, "status": {"mppi": 767, "best_sample": 35}, "min_clear": 0.065, "dist": 86.8, "passed": 3, "lap1": 10.35}}
+{"layout": "41", "r": {"t": 20.36, "collision": false, "done": true, "status": {"mppi": 739, "best_sample": 61, "prev_plan": 8, "infeasible": 7}, "min_clear": 0.073, "dist": 86.9, "passed": 3, "lap1": 10.55}}
+{"layout": "44", "r": {"t": 20.36, "collision": false, "done": true, "status": {"mppi": 788, "best_sample": 20, "infeasible": 7}, "min_clear": 0.065, "dist": 86.9, "passed": 3, "lap1": 10.53}}
+{"layout": "46", "r": {"t": 20.25, "collision": false, "done": true, "status": {"mppi": 768, "best_sample": 42}, "min_clear": 0.06, "dist": 86.8, "passed": 3, "lap1": 10.43}}
+{"layout": "45", "r": {"t": 20.3, "collision": false, "done": true, "status": {"mppi": 788, "best_sample": 21, "infeasible": 3}, "min_clear": 0.067, "dist": 86.8, "passed": 3, "lap1": 10.45}}
+{"layout": "48", "r": {"t": 21.23, "collision": false, "done": true, "status": {"mppi": 761, "best_sample": 65, "infeasible": 6, "prev_plan": 17}, "min_clear": 0.058, "dist": 86.8, "passed": 3, "lap1": 10.95}}
+{"layout": "53", "r": {"t": 20.1, "collision": false, "done": true, "status": {"mppi": 754, "best_sample": 50}, "min_clear": 0.073, "dist": 86.8, "passed": 3, "lap1": 10.4}}
+{"layout": "57", "r": {"t": 20.36, "collision": false, "done": true, "status": {"mppi": 745, "best_sample": 58, "infeasible": 1, "prev_plan": 11}, "min_clear": 0.066, "dist": 86.9, "passed": 3, "lap1": 10.25}}
+{"layout": "58", "r": {"t": 19.83, "collision": false, "done": true, "status": {"mppi": 759, "best_sample": 29, "prev_plan": 2, "infeasible": 3}, "min_clear": 0.089, "dist": 86.7, "passed": 3, "lap1": 10.25}}
+{"layout": "70", "r": {"t": 19.5, "collision": false, "done": true, "status": {"mppi": 762, "best_sample": 18}, "min_clear": 0.08, "dist": 86.7, "passed": 3, "lap1": 10.05}}
+{"layout": "59", "r": {"t": 20.29, "collision": false, "done": true, "status": {"mppi": 780, "best_sample": 28, "infeasible": 4}, "min_clear": 0.07, "dist": 86.8, "passed": 3, "lap1": 10.48}}
+{"layout": "75", "r": {"t": 19.76, "collision": false, "done": true, "status": {"mppi": 757, "best_sample": 25, "prev_plan": 5, "infeasible": 4}, "min_clear": 0.06, "dist": 86.9, "passed": 3, "lap1": 10.23}}
+{"layout": "77", "r": {"t": 19.89, "collision": false, "done": true, "status": {"mppi": 781, "best_sample": 14, "prev_plan": 1}, "min_clear": 0.051, "dist": 86.8, "passed": 3, "lap1": 10.25}}
+{"layout": "76", "r": {"t": 20.46, "collision": false, "done": true, "status": {"mppi": 787, "best_sample": 28, "infeasible": 4}, "min_clear": 0.05, "dist": 86.8, "passed": 3, "lap1": 10.55}}
+{"layout": "81", "r": {"t": 20.22, "collision": false, "done": true, "status": {"mppi": 764, "best_sample": 41, "prev_plan": 3, "infeasible": 1}, "min_clear": 0.054, "dist": 86.8, "passed": 3, "lap1": 10.33}}
+{"layout": "80", "r": {"t": 20.36, "collision": false, "done": true, "status": {"mppi": 789, "best_sample": 25, "prev_plan": 1}, "min_clear": 0.077, "dist": 86.9, "passed": 3, "lap1": 10.48}}
+{"layout": "86", "r": {"t": 19.87, "collision": false, "done": true, "status": {"mppi": 746, "best_sample": 41, "prev_plan": 7, "infeasible": 1}, "min_clear": 0.052, "dist": 86.8, "passed": 3, "lap1": 10.23}}
+{"layout": "91", "r": {"t": 19.81, "collision": false, "done": true, "status": {"mppi": 753, "best_sample": 39, "prev_plan": 1}, "min_clear": 0.058, "dist": 86.9, "passed": 3, "lap1": 10.25}}
+{"layout": "89", "r": {"t": 20.18, "collision": false, "done": true, "status": {"mppi": 773, "best_sample": 31, "infeasible": 3}, "min_clear": 0.071, "dist": 86.8, "passed": 3, "lap1": 10.3}}
+{"layout": "95", "r": {"t": 20.59, "collision": false, "done": true, "status": {"mppi": 777, "best_sample": 40, "prev_plan": 3, "infeasible": 4}, "min_clear": 0.065, "dist": 86.8, "passed": 3, "lap1": 10.43}}
+{"layout": "98", "r": {"t": 19.91, "collision": false, "done": true, "status": {"mppi": 764, "best_sample": 33}, "min_clear": 0.06, "dist": 86.8, "passed": 3, "lap1": 10.28}}
+{"layout": "97", "r": {"t": 20.8, "collision": false, "done": true, "status": {"mppi": 784, "best_sample": 45, "infeasible": 3}, "min_clear": 0.05, "dist": 86.8, "passed": 3, "lap1": 10.68}}
+{"layout": "99", "r": {"t": 20.81, "collision": false, "done": true, "status": {"mppi": 797, "best_sample": 36}, "min_clear": 0.077, "dist": 86.9, "passed": 3, "lap1": 10.63}}
+{"layout": "102", "r": {"t": 19.35, "collision": false, "done": true, "status": {"mppi": 741, "best_sample": 30, "infeasible": 3}, "min_clear": 0.08, "dist": 86.8, "passed": 3, "lap1": 10.0}}
+{"layout": "100", "r": {"t": 20.33, "collision": false, "done": true, "status": {"mppi": 730, "best_sample": 60, "infeasible": 2, "prev_plan": 22}, "min_clear": 0.069, "dist": 86.9, "passed": 3, "lap1": 10.48}}
+{"layout": "101", "r": {"t": 19.63, "collision": false, "done": true, "status": {"mppi": 727, "best_sample": 23, "prev_plan": 15, "infeasible": 20}, "min_clear": 0.065, "dist": 86.7, "passed": 3, "lap1": 10.15}}
+{"layout": "107", "r": {"t": 19.12, "collision": false, "done": true, "status": {"mppi": 716, "best_sample": 46, "infeasible": 2, "prev_plan": 1}, "min_clear": 0.066, "dist": 86.8, "passed": 3, "lap1": 9.93}}
+{"layout": "106", "r": {"t": 20.24, "collision": false, "done": true, "status": {"mppi": 758, "best_sample": 39, "prev_plan": 11, "infeasible": 2}, "min_clear": 0.057, "dist": 86.9, "passed": 3, "lap1": 10.4}}
+{"layout": "108", "r": {"t": 20.24, "collision": false, "done": true, "status": {"mppi": 764, "best_sample": 45, "prev_plan": 1}, "min_clear": 0.065, "dist": 86.8, "passed": 3, "lap1": 10.45}}
+{"layout": "109", "r": {"t": 20.35, "collision": false, "done": true, "status": {"mppi": 749, "best_sample": 52, "infeasible": 8, "prev_plan": 5}, "min_clear": 0.071, "dist": 86.8, "passed": 3, "lap1": 10.38}}
+{"layout": "114", "r": {"t": 19.36, "collision": false, "done": true, "status": {"mppi": 722, "best_sample": 53}, "min_clear": 0.067, "dist": 86.9, "passed": 3, "lap1": 9.95}}
+{"layout": "112", "r": {"t": 19.77, "collision": false, "done": true, "status": {"mppi": 735, "best_sample": 53, "infeasible": 2, "prev_plan": 1}, "min_clear": 0.081, "dist": 86.8, "passed": 3, "lap1": 10.23}}
+{"layout": "111", "r": {"t": 20.02, "collision": false, "done": true, "status": {"mppi": 763, "best_sample": 33, "infeasible": 5}, "min_clear": 0.05, "dist": 86.8, "passed": 3, "lap1": 10.18}}
+{"layout": "115", "r": {"t": 21.76, "collision": false, "done": true, "status": {"mppi": 826, "best_sample": 41, "prev_plan": 2, "infeasible": 2}, "min_clear": 0.065, "dist": 86.8, "passed": 3, "lap1": 11.08}}
+{"layout": "118", "r": {"t": 20.73, "collision": false, "done": true, "status": {"mppi": 742, "best_sample": 76, "infeasible": 5, "prev_plan": 6}, "min_clear": 0.065, "dist": 86.7, "passed": 3, "lap1": 10.73}}
+{"layout": "119", "r": {"t": 20.61, "collision": false, "done": true, "status": {"mppi": 761, "best_sample": 41, "prev_plan": 12, "infeasible": 11}, "min_clear": 0.054, "dist": 86.8, "passed": 3, "lap1": 10.63}}
+{"layout": "121", "r": {"t": 20.1, "collision": false, "done": true, "status": {"mppi": 735, "best_sample": 69}, "min_clear": 0.06, "dist": 86.8, "passed": 3, "lap1": 10.9}}
+{"layout": "125", "r": {"t": 20.21, "collision": false, "done": true, "status": {"mppi": 783, "best_sample": 26}, "min_clear": 0.065, "dist": 86.8, "passed": 3, "lap1": 10.48}}
+{"layout": "123", "r": {"t": 20.24, "collision": false, "done": true, "status": {"mppi": 726, "best_sample": 72, "prev_plan": 8, "infeasible": 4}, "min_clear": 0.067, "dist": 86.8, "passed": 3, "lap1": 10.7}}
+{"layout": "126", "r": {"t": 19.85, "collision": false, "done": true, "status": {"mppi": 750, "best_sample": 44}, "min_clear": 0.07, "dist": 86.8, "passed": 3, "lap1": 9.85}}
+{"layout": "138", "r": {"t": 19.62, "collision": false, "done": true, "status": {"mppi": 744, "best_sample": 41}, "min_clear": 0.067, "dist": 86.8, "passed": 3, "lap1": 9.9}}
+{"layout": "128", "r": {"t": 20.58, "collision": false, "done": true, "status": {"mppi": 757, "best_sample": 50, "infeasible": 15, "prev_plan": 1}, "min_clear": 0.049, "dist": 86.8, "passed": 3, "lap1": 10.55}}
+{"layout": "136", "r": {"t": 20.56, "collision": false, "done": true, "status": {"mppi": 735, "best_sample": 54, "infeasible": 21, "prev_plan": 13}, "min_clear": 0.065, "dist": 86.8, "passed": 3, "lap1": 10.68}}
+{"layout": "143", "r": {"t": 20.05, "collision": false, "done": true, "status": {"mppi": 769, "best_sample": 28, "infeasible": 5}, "min_clear": 0.051, "dist": 86.8, "passed": 3, "lap1": 10.33}}
+{"layout": "144", "r": {"t": 20.2, "collision": false, "done": true, "status": {"mppi": 726, "best_sample": 70, "prev_plan": 7, "infeasible": 5}, "min_clear": 0.068, "dist": 86.8, "passed": 3, "lap1": 10.18}}
+{"layout": "147", "r": {"t": 20.49, "collision": false, "done": true, "status": {"mppi": 752, "best_sample": 68}, "min_clear": 0.077, "dist": 86.8, "passed": 3, "lap1": 10.35}}
+{"layout": "148", "r": {"t": 20.22, "collision": false, "done": true, "status": {"mppi": 757, "best_sample": 52}, "min_clear": 0.061, "dist": 86.8, "passed": 3, "lap1": 10.2}}
+{"layout": "149", "r": {"t": 19.92, "collision": false, "done": true, "status": {"mppi": 727, "best_sample": 24, "prev_plan": 16, "infeasible": 30}, "min_clear": 0.06, "dist": 86.8, "passed": 3, "lap1": 10.38}}
+{"layout": "152", "r": {"t": 21.25, "collision": false, "done": true, "status": {"mppi": 761, "best_sample": 65, "infeasible": 7, "prev_plan": 17}, "min_clear": 0.057, "dist": 86.8, "passed": 3, "lap1": 10.93}}
+{"layout": "153", "r": {"t": 20.06, "collision": false, "done": true, "status": {"mppi": 717, "best_sample": 47, "infeasible": 36, "prev_plan": 3}, "min_clear": 0.071, "dist": 86.8, "passed": 3, "lap1": 10.1}}
+{"layout": "158", "r": {"t": 19.47, "collision": false, "done": true, "status": {"mppi": 725, "best_sample": 41, "prev_plan": 11, "infeasible": 2}, "min_clear": 0.081, "dist": 86.8, "passed": 3, "lap1": 10.05}}
+{"layout": "154", "r": {"t": 19.83, "collision": false, "done": true, "status": {"mppi": 726, "best_sample": 36, "infeasible": 25, "prev_plan": 7}, "min_clear": 0.073, "dist": 86.9, "passed": 3, "lap1": 10.15}}
+{"layout": "156", "r": {"t": 21.12, "collision": false, "done": true, "status": {"mppi": 786, "best_sample": 30, "prev_plan": 18, "infeasible": 11}, "min_clear": 0.053, "dist": 86.8, "passed": 3, "lap1": 10.85}}
+{"layout": "159", "r": {"t": 19.56, "collision": false, "done": true, "status": {"mppi": 762, "best_sample": 16, "prev_plan": 5}, "min_clear": 0.074, "dist": 86.9, "passed": 3, "lap1": 10.1}}
+{"layout": "160", "r": {"t": 20.97, "collision": false, "done": true, "status": {"mppi": 777, "best_sample": 45, "infeasible": 10, "prev_plan": 7}, "min_clear": 0.051, "dist": 86.8, "passed": 3, "lap1": 11.0}}
+{"layout": "161", "r": {"t": 19.78, "collision": false, "done": true, "status": {"mppi": 717, "best_sample": 54, "infeasible": 6, "prev_plan": 15}, "min_clear": 0.072, "dist": 86.9, "passed": 3, "lap1": 10.28}}
+{"layout": "162", "r": {"t": 20.5, "collision": false, "done": true, "status": {"mppi": 751, "best_sample": 52, "prev_plan": 7, "infeasible": 10}, "min_clear": 0.074, "dist": 86.8, "passed": 3, "lap1": 11.03}}
+{"layout": "164", "r": {"t": 20.29, "collision": false, "done": true, "status": {"mppi": 784, "best_sample": 28}, "min_clear": 0.058, "dist": 86.8, "passed": 3, "lap1": 10.43}}
+{"layout": "165", "r": {"t": 20.88, "collision": false, "done": true, "status": {"mppi": 794, "best_sample": 24, "infeasible": 7, "prev_plan": 10}, "min_clear": 0.055, "dist": 86.7, "passed": 3, "lap1": 10.45}}
+{"layout": "166", "r": {"t": 19.65, "collision": false, "done": true, "status": {"mppi": 720, "best_sample": 49, "infeasible": 5, "prev_plan": 12}, "min_clear": 0.069, "dist": 86.7, "passed": 3, "lap1": 10.18}}
+{"layout": "169", "r": {"t": 19.67, "collision": false, "done": true, "status": {"mppi": 742, "best_sample": 37, "prev_plan": 7, "infeasible": 1}, "min_clear": 0.066, "dist": 86.8, "passed": 3, "lap1": 10.18}}
+{"layout": "167", "r": {"t": 20.08, "collision": false, "done": true, "status": {"mppi": 739, "best_sample": 45, "infeasible": 7, "prev_plan": 12}, "min_clear": 0.072, "dist": 86.8, "passed": 3, "lap1": 10.38}}
+{"layout": "170", "r": {"t": 20.4, "collision": false, "done": true, "status": {"mppi": 770, "best_sample": 34, "infeasible": 8, "prev_plan": 4}, "min_clear": 0.074, "dist": 86.8, "passed": 3, "lap1": 10.45}}
+{"layout": "173", "r": {"t": 19.58, "collision": false, "done": true, "status": {"mppi": 741, "best_sample": 42}, "min_clear": 0.05, "dist": 86.8, "passed": 3, "lap1": 10.15}}
+{"layout": "177", "r": {"t": 19.95, "collision": false, "done": true, "status": {"mppi": 744, "best_sample": 44, "prev_plan": 5, "infeasible": 5}, "min_clear": 0.066, "dist": 86.8, "passed": 3, "lap1": 10.28}}
+{"layout": "171", "r": {"t": 20.74, "collision": false, "done": true, "status": {"mppi": 790, "best_sample": 28, "prev_plan": 7, "infeasible": 5}, "min_clear": 0.055, "dist": 86.8, "passed": 3, "lap1": 10.63}}
+{"layout": "179", "r": {"t": 20.0, "collision": false, "done": true, "status": {"mppi": 713, "best_sample": 71, "infeasible": 9, "prev_plan": 7}, "min_clear": 0.071, "dist": 86.8, "passed": 3, "lap1": 10.08}}
+{"layout": "181", "r": {"t": 19.66, "collision": false, "done": true, "status": {"mppi": 773, "best_sample": 8, "prev_plan": 4, "infeasible": 2}, "min_clear": 0.06, "dist": 86.8, "passed": 3, "lap1": 10.18}}
+{"layout": "180", "r": {"t": 20.14, "collision": false, "done": true, "status": {"mppi": 730, "best_sample": 55, "prev_plan": 10, "infeasible": 11}, "min_clear": 0.063, "dist": 86.8, "passed": 3, "lap1": 10.33}}
+{"layout": "185", "r": {"t": 19.75, "collision": false, "done": true, "status": {"mppi": 761, "best_sample": 29}, "min_clear": 0.051, "dist": 86.8, "passed": 3, "lap1": 10.2}}
+{"layout": "182", "r": {"t": 20.0, "collision": false, "done": true, "status": {"mppi": 759, "best_sample": 40, "infeasible": 1}, "min_clear": 0.072, "dist": 86.8, "passed": 3, "lap1": 10.25}}
+{"layout": "184", "r": {"t": 20.38, "collision": false, "done": true, "status": {"mppi": 762, "best_sample": 38, "infeasible": 11, "prev_plan": 5}, "min_clear": 0.065, "dist": 86.9, "passed": 3, "lap1": 10.43}}
+{"layout": "188", "r": {"t": 20.09, "collision": false, "done": true, "status": {"mppi": 730, "best_sample": 56, "infeasible": 15, "prev_plan": 3}, "min_clear": 0.064, "dist": 86.8, "passed": 3, "lap1": 10.08}}
+{"layout": "189", "r": {"t": 19.63, "collision": false, "done": true, "status": {"mppi": 731, "best_sample": 51, "prev_plan": 2, "infeasible": 1}, "min_clear": 0.053, "dist": 86.7, "passed": 3, "lap1": 10.15}}
+{"layout": "190", "r": {"t": 19.8, "collision": false, "done": true, "status": {"mppi": 750, "best_sample": 36, "infeasible": 4, "prev_plan": 2}, "min_clear": 0.067, "dist": 86.7, "passed": 3, "lap1": 10.28}}
+{"layout": "193", "r": {"t": 19.83, "collision": false, "done": true, "status": {"mppi": 771, "best_sample": 19, "infeasible": 3}, "min_clear": 0.069, "dist": 86.7, "passed": 3, "lap1": 10.28}}
+{"layout": "196", "r": {"t": 19.45, "collision": false, "done": true, "status": {"mppi": 741, "best_sample": 29, "prev_plan": 7, "infeasible": 1}, "min_clear": 0.077, "dist": 86.8, "passed": 3, "lap1": 10.05}}
+{"layout": "194", "r": {"t": 20.29, "collision": false, "done": true, "status": {"mppi": 748, "best_sample": 37, "prev_plan": 13, "infeasible": 14}, "min_clear": 0.078, "dist": 86.8, "passed": 3, "lap1": 10.5}}
+{"layout": "198", "r": {"t": 19.11, "collision": false, "done": true, "status": {"mppi": 729, "best_sample": 36}, "min_clear": 0.067, "dist": 86.9, "passed": 3, "lap1": 9.9}}
