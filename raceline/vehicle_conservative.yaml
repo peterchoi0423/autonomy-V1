@@ -1,0 +1,27 @@
+# Conservative limits for the sampling planner's NOMINAL line (2026-11-28): same vehicle as vehicle.yaml, but
+#   s_max 0.30 rad (instead of the gym's 0.4189) -> steering samples (sigma 0.2 rad) are clipped less in corners
+#   clearance 0.10 m (instead of 0.05)       -> wall-side samples violate the 0.05 m wall constraint less
+# The cost / speed bound keep the optimal line; the nominal speed is scaled afterwards (scale_profile.py -> maps/busan/waypoint_nominal_*.csv).
+
+# --- vehicle (f1tenth_gym defaults)
+lf: 0.15875         # CoG -> front axle [m]
+lr: 0.17145         # CoG -> rear axle [m]
+m: 3.74             # mass [kg]
+I: 0.04712          # yaw inertia [kg m^2]
+mu: 1.0489          # friction coefficient
+C_Sf: 4.718         # cornering stiffness coefficients (front / rear) [1/rad]
+C_Sr: 5.4562
+h: 0.074            # CoG height [m]
+length: 0.58        # body rectangle [m] (collision footprint)
+width: 0.31
+
+# --- limits
+s_max: 0.30         # |steering angle| [rad]  (conservative; gym 0.4189)
+sv_max: 3.2         # |steering rate| [rad/s] (gym)
+a_max: 6.0          # |acceleration request| [m/s^2] (planner limit; the gym itself allows 9.51)
+a_motor: 9.51       # motor taper: a * v <= a_motor * v_switch above v_switch (gym)
+v_switch: 7.319
+v_max: 20.0         # [m/s] (gym)
+v_min: 1.0          # OCP lower speed bound (the dynamic model is singular at v = 0)
+slip_max_deg: 10.0  # |front / rear tyre slip angle| [deg]
+clearance: 0.10     # minimum distance car body <-> wall [m]  (conservative; planner hard constraint 0.05)

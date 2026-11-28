@@ -1,0 +1,26 @@
+# Vehicle model + dynamic limits for make_raceline.py (defaults = f1tenth_gym F110Env / sampling planner).
+# Same model as the sampling planner's prediction: dynamic single track, tyres F_y = mu F_z tanh(C_S alpha),
+# load transfer with the longitudinal acceleration.
+
+# --- vehicle (f1tenth_gym defaults)
+lf: 0.15875         # CoG -> front axle [m]
+lr: 0.17145         # CoG -> rear axle [m]
+m: 3.74             # mass [kg]
+I: 0.04712          # yaw inertia [kg m^2]
+mu: 1.0489          # friction coefficient
+C_Sf: 4.718         # cornering stiffness coefficients (front / rear) [1/rad]
+C_Sr: 5.4562
+h: 0.074            # CoG height [m]
+length: 0.58        # body rectangle [m] (collision footprint)
+width: 0.31
+
+# --- limits
+s_max: 0.4189       # |steering angle| [rad] (gym)
+sv_max: 3.2         # |steering rate| [rad/s] (gym)
+a_max: 6.0          # |acceleration request| [m/s^2] (planner limit; the gym itself allows 9.51)
+a_motor: 9.51       # motor taper: a * v <= a_motor * v_switch above v_switch (gym)
+v_switch: 7.319
+v_max: 20.0         # [m/s] (gym)
+v_min: 1.0          # OCP lower speed bound (the dynamic model is singular at v = 0)
+slip_max_deg: 10.0  # |front / rear tyre slip angle| [deg]; null = no limit (then the OCP drifts at large slip)
+clearance: 0.05     # minimum distance car body <-> wall [m] (= sampling planner hard constraint)
