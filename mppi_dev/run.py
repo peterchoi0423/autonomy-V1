@@ -114,6 +114,8 @@ def main():
     ap.add_argument('--pass-warm', action='store_true',
                     help='passwarm.py: once a feasible plan past the obstacle is found (any side), continue it with a '
                          'textbook warm-started MPPI until the obstacle is passed')
+    ap.add_argument('--pw-no-slow', action='store_true',
+                    help='with --pass-warm: reject low-progress, low-speed or early-braking warm starts')
     ap.add_argument('--pw-clear', type=float, default=None, metavar='C',
                     help='with --pass-warm: start the warm start only from a passing plan with min clearance >= C [m]')
     ap.add_argument('--pw-tail', choices=['hold', 'coast'], default='hold',
@@ -161,6 +163,7 @@ def main():
     a = ap.parse_args()
     if a.pass_warm:
         import passwarm
+        passwarm.NO_SLOW = a.pw_no_slow
         passwarm.install()
         passwarm.ACTIVATE_CLEAR = a.pw_clear
         passwarm.TAIL = a.pw_tail

@@ -45,6 +45,9 @@ VARIANTS = {
     # ocp_x08 + pass-and-keep warm start (passwarm.py): best setting so far
     'pw5s_x08':   _OCP + ['--no-speed-clip', '--nominal', 'waypoint_nominal_x08.csv', '--pass-warm', '--pw-clear', '0.05',
                           '--pw-tail', 'coast', '--pw-noise', '0.5', '--pw-sd', '0.05'],
+    'pw5s_ns_x08': _OCP + ['--no-speed-clip', '--nominal', 'waypoint_nominal_x08.csv', '--pass-warm',
+                           '--pw-clear', '0.05', '--pw-tail', 'coast', '--pw-noise', '0.5', '--pw-sd', '0.05',
+                           '--pw-no-slow'],
 }
 
 

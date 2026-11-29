@@ -13,6 +13,7 @@
 install() is called by run.py --pass-warm.
 """
 import time
+from collections import Counter
 
 import numpy as np
 from scipy.spatial import cKDTree
@@ -27,6 +28,29 @@ WARM_SD = None         # run.py --pw-sd S: steering noise of the warm-started sa
 _plan0 = P.SamplingPlanner.plan
 _rb0 = P.rollout_batch
 _cap = {}
+
+
+NO_SLOW = False  # reject stalled or braking pass-warm plans when explicitly enabled
+GUARD_COUNTS = Counter()
+
+def _guard_reasons(self, tr, steps, s_ego):
+    ds = float(_rel_s(self, np.asarray(tr)[-1:, :2], s_ego)[0])
+    a0 = float(np.asarray(steps)[:self.nblk, 1].mean())
+    v25 = float(np.asarray(tr)[self.nblk, 3])
+    reasons = []
+    if ds < 0.8:
+        reasons.append('short_progress')
+    if self.x0[3] < 1.0 and a0 < -0.1:
+        reasons.append('early_braking')
+    if self.x0[3] < 1.0 and v25 < 0.3:
+        reasons.append('low_v_025')
+    return reasons
+
+def _record_guard(stage, reasons):
+    if reasons:
+        GUARD_COUNTS[stage + '_reject_events'] += 1
+        for reason in reasons:
+            GUARD_COUNTS[stage + '_' + reason] += 1
 
 
 def _rb(x0, Us, *rest):
@@ -115,6 +139,12 @@ def _active(self, x0, u_prev, i0, t0):
         if np.maximum(0., -g).max() > self.feas_tol or (PASS_ONLY and not passes(tr)):
             return None                                   # the found solution is lost: back to the base planner
         steps, status = mean, 'pw_keep'
+    if NO_SLOW:
+        reasons = _guard_reasons(self, tr, steps, s_ego)
+        if reasons:
+            _record_guard('active', reasons)
+            self._pw_guard_released = True
+            return None
     self.pw['U'] = np.asarray(steps, float).copy()
     self.plan_steps = self.pw['U'].copy()
     self.prev = self.pw['U'].reshape(self.nb, nblk, 2).mean(axis=1).ravel()
@@ -132,6 +162,7 @@ def plan(self, x0, u_prev, i0, mode):
     t0 = time.perf_counter()
     self.pw_k = getattr(self, 'pw_k', -1) + 1
     s_ego = float(self.ref.gs[int(i0)])
+    self._pw_guard_released = False
     pw = getattr(self, 'pw', None)
     if pw is not None and float(self.ref.ds_wrap(pw['s_pass'], s_ego)) < 0.0:
         self.pw = pw = None                               # obstacle passed
@@ -142,6 +173,11 @@ def plan(self, x0, u_prev, i0, mode):
             return out
         self.pw = None
     out = _plan0(self, x0, u_prev, i0, mode)
+    if NO_SLOW and self._pw_guard_released:
+        return out  # do not reactivate in the cycle just released
+    if NO_SLOW and out['status'] == 'prev_plan':
+        GUARD_COUNTS['activation_prev_plan_block'] += 1
+        return out
     if isinstance(mode, dict) and mode.get('name') == 'avoid':
         z2 = float(mode['zone'][2])
         if z2 > 0.0:
@@ -149,10 +185,17 @@ def plan(self, x0, u_prev, i0, mode):
             if steps_out.shape[0] == self.nb:
                 steps_out = np.repeat(steps_out, self.nblk, axis=0)
             cmin = -1e9 if ACTIVATE_CLEAR is None else float(ACTIVATE_CLEAR) - self.cfgv[4]   # min g[:N] required
-            if (out['status'] in ('mppi', 'best_sample', 'prev_plan') and out['viol'] <= self.feas_tol
-                    and out['clear_min'] - self.cfgv[4] >= cmin
-                    and _rel_s(self, out['traj'][-1:, :2], s_ego)[0] > z2):
+            can_use = (out['status'] in ('mppi', 'best_sample', 'prev_plan') and out['viol'] <= self.feas_tol
+                       and out['clear_min'] - self.cfgv[4] >= cmin
+                       and _rel_s(self, out['traj'][-1:, :2], s_ego)[0] > z2)
+            if can_use and NO_SLOW:
+                reasons = _guard_reasons(self, out['traj'], steps_out, s_ego)
+                if reasons:
+                    _record_guard('activation_base', reasons)
+                    can_use = False
+            if can_use:
                 _activate(self, steps_out, s_ego, z2)
+                GUARD_COUNTS['activation_base_accept'] += 1
                 out['status'] = out['status'] + '+pw'
             else:
                 Us = _cap['Us'].reshape(self.M, self.nb, 2)
@@ -161,10 +204,21 @@ def plan(self, x0, u_prev, i0, mode):
                     fi = np.nonzero(feas)[0]
                     passing = fi[(_rel_s(self, self.sT[fi, -1, :2], s_ego) > z2)
                                  & (self.sG[fi, :self.N].min(axis=1) >= cmin)]
+                    if NO_SLOW:
+                        kept = []
+                        for m in passing:
+                            steps = np.repeat(Us[m], self.nblk, axis=0)
+                            reasons = _guard_reasons(self, self.sT[m], steps, s_ego)
+                            if reasons:
+                                _record_guard('activation_sample', reasons)
+                            else:
+                                kept.append(m)
+                        passing = np.asarray(kept, dtype=int)
                     if len(passing):
                         m = int(passing[np.argmin(self.sJ[passing])])
                         steps = np.repeat(Us[m], self.nblk, axis=0)
                         _activate(self, steps, s_ego, z2)
+                        GUARD_COUNTS['activation_sample_accept'] += 1
                         self.plan_steps = steps.copy()
                         self.prev = Us[m].ravel().copy()
                         out.update(u=Us[m].copy(), J=float(self.sJ[m]), viol=float(np.maximum(0., -self.sG[m]).max()),
