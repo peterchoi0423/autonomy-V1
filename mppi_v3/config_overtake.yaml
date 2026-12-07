@@ -1,0 +1,99 @@
+mode:
+  behind_margin: 0.5
+  cluster_len: 1.0
+  detect_range: 10.0
+  edge_beyond: 0.1
+  lock_side: false
+  pass_clearance: 0.1
+  ramp_len: 3.0
+  s_margin: 0.3
+  side_rule: ego
+opponent:
+  behind: 1.0
+  clearance: 0.05
+  coast: 0.5
+  d0: 0.0
+  detect_range: 10.0
+  est_window: 0.1
+  follow_hold: 1.0
+  ftg:
+    best: farthest
+    bubble: 0.35
+    disparity: 0.2
+    fov_half: 1.5708
+    gap_range: 1.0
+    half_width: 0.25
+    max_range: 3.0
+    smooth: 1
+  gap: 5.0
+  lat_margin: 0.1
+  occlusion_tol: 0.4
+  overtake_range: 10.0
+  pass_gap_factor: 1.1
+  scan_exclude_r: 0.5
+  speed_factor: 0.5
+perception:
+  range: 10.0
+  wall_assoc: 0.15
+planner:
+  T: 1.0
+  a_max: 6.0
+  alpha0_deg: 5.0
+  check_dt: 0.005
+  clearance: 0.05
+  control_dt: 0.025
+  delta_max_deg: 25.0
+  distance_field: global
+  dt: 0.025
+  feas_tol: 0.001
+  integration:
+    dt: 0.0125
+    fine_below: 2.0
+    method: rk2
+    model: dynamic
+  local_window: 10.0
+  n_blocks: 4
+  obstacle_dist_cap: 2.0
+  slsqp_ftol: 0.0001
+  slsqp_maxiter: 40
+  sqp_starts: 2
+  v_max: 7.5
+  v_ref: 7.5
+sampling:
+  c_hit: 10000.0
+  c_viol: 1000.0
+  early_stop: true
+  fallback_brake: false
+  fallback_prev: true
+  group_hysteresis: 0.1
+  lambda: 1.0
+  n_samples: 500
+  seed: 0
+  selection: mppi
+  sigma_a: 4.0
+  sigma_delta: 0.2
+  skip_checks: true
+  speed_clip: true
+  speed_clip_margin: 0.1
+  v_weight: 4.0
+scenario:
+  ego_s0: 0.0
+  gym_timestep: 0.005
+  obstacles: []
+  sim_time: 200.0
+vehicle:
+  C_Sf: 4.718
+  C_Sr: 5.4562
+  I: 0.04712
+  a_max_gym: 9.51
+  h: 0.074
+  length: 0.58
+  lf: 0.15875
+  lr: 0.17145
+  m: 3.74
+  mu: 1.0489
+  s_max: 0.4189
+  sv_max: 3.2
+  v_max_gym: 20.0
+  v_min_gym: -5.0
+  width: 0.31
