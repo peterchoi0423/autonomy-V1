@@ -40,14 +40,15 @@ from variants import variant_config  # noqa: E402
 from reference_line import ReferenceLine  # noqa: E402
 
 ROOT = os.path.dirname(SO)
-MD = os.path.join(ROOT, 'maps', 'busan')
-CSV = os.path.join(ROOT, 'layouts', 'busan', 'set_A_layouts.csv')
+MAP = os.environ.get('OT_MAP', 'busan')
+MD = os.path.join(ROOT, 'maps', MAP)
+CSV = os.environ.get('OT_CSV', os.path.join(ROOT, 'layouts', 'busan', 'set_A_layouts.csv'))
 OPP = dict(gap=5.0, d0=0.0, speed_factor=0.5,
            ftg=dict(fov_half=1.5708, max_range=3.0, smooth=1, bubble=0.35, gap_range=1.0, best='farthest',
                     disparity=0.2, half_width=0.25),
            detect_range=10.0, occlusion_tol=0.4, est_window=0.1, coast=0.5, clearance=0.05, scan_exclude_r=0.5,
            overtake_range=10.0, behind=1.0, lat_margin=0.10, pass_gap_factor=1.1, follow_hold=1.0)
-T_LIMIT = 30.0
+T_LIMIT = float(os.environ.get('OT_TLIMIT', '30.0'))
 LF, LR = 0.15875, 0.17145
 
 
@@ -122,12 +123,12 @@ def start_positions(ref, ranges, n=10, gap=5.0, sep=0.5):
 def run_one(variant, layout, boxes, s0, k, opp='ftg'):
     cfg, waypoint, extra = variant_config(variant)
     cfg['opponent'] = OPP
-    tag = f'ot_{variant}{"" if opp == "ftg" else "_" + opp}_L{layout}_{k}'
+    tag = f'ot_{"" if MAP == "busan" else MAP + "_"}{variant}{"" if opp == "ftg" else "_" + opp}_L{layout}_{k}'
     tmp = os.path.join(tempfile.gettempdir(), f'cfg_{tag}.yaml')
     with open(tmp, 'w', encoding='utf-8') as f:
         yaml.safe_dump(cfg, f)
     obs = ';'.join(f'{b[0]},{b[1]}' for b in boxes)
-    cmd = [sys.executable, os.path.join(SO, 'run.py'), '--config', tmp, '--map', 'busan', '--waypoint', waypoint,
+    cmd = [sys.executable, os.path.join(SO, 'run.py'), '--config', tmp, '--map', MAP, '--waypoint', waypoint,
            '--obstacles', obs, '--s0', str(s0), '--seed', '0', '--no-plot', '--no-render', '--tag', tag,
            '--sim-time', str(T_LIMIT), '--stop-after-lap', '1.05'] + extra + (['--opp-mppi'] if opp == 'mppi' else [])
     if opp == 'path':               # scripted opponent path of this layout (bench/opp_path_gen.py)
@@ -228,7 +229,7 @@ def summary(rows):
             print(f"   collision L{r['layout']} start {r['k']} (s0 {r['s0']}): t {r['t_end']:.2f}, {r['collision_object']}, "
                   f"cause {r['collision_cause']}, group {r['group_at_end']}")
         elif not r['success']:
-            why = 'no lap within 30 s' if r['t_lap'] is None else ('overtake after lap 1' if r['t_success'] else 'no overtake')
+            why = f'no lap within {T_LIMIT:.0f} s' if r['t_lap'] is None else ('overtake after lap 1' if r['t_success'] else 'no overtake')
             print(f"   not successful L{r['layout']} start {r['k']} (s0 {r['s0']}): {why}, t_lap {r['t_lap']}")
     tl = [r['t_lap'] for r in ok if r['t_lap'] is not None]
     if tl:
@@ -246,7 +247,7 @@ def main():
     ap.add_argument('--opp', default='path', choices=['ftg', 'mppi', 'path'],
                     help='opponent driver: follow the gap | the same planner stack | scripted path (opp_paths/)')
     a = ap.parse_args()
-    out = os.path.join(SO, 'out', 'bench', f'overtake_{a.variant}{"" if a.opp == "ftg" else "_opp" + a.opp}.jsonl')
+    out = os.path.join(SO, 'out', 'bench', f'overtake_{"" if MAP == "busan" else MAP + "_"}{a.variant}{"" if a.opp == "ftg" else "_opp" + a.opp}.jsonl')
     done = {}
     if os.path.exists(out):
         for line in open(out):

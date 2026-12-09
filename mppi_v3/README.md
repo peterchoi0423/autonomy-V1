@@ -125,6 +125,29 @@ python overtake_eval.py --variant x08_wpsfg2vw4wacFRG --opp path --summary
 - **창 조작과 기타 옵션:** `mppi_v2/README.md`를 보세요.
 - **로그:** `out/log/out_log_<tag>.npy`에 매 주기 자차, 상대, 모드, 그룹, 상태가 저장됩니다.
 
+### 3.1 Long / Berlin 추월 평가 (발표 결과)
+
+맵은 환경변수로 고릅니다. 출발점·상대 경로·시간 제한은 아래 값으로 돌렸습니다.
+
+| 맵 | `OT_TLIMIT` (1랩 제한 s) | `OT_OPP_TMAX` (상대 경로 생성) | 성공 | 충돌 | 결과 파일 |
+|---|---|---|---|---|---|
+| busan | 23.2 | 40 | 39/50 (78 %) | 1/50 (2 %) | `results/overtake_x08_wpsfg2vw4wacFRG_opppath.jsonl` |
+| berlin | 35.4 | 60 | 43/50 (86 %) | 7/50 (14 %) | `results/overtake_berlin_x08_wpsfg2vw4wacFRG_opppath.jsonl` |
+| long | 81.8 | 120 | 41/50 (82 %) | 11/50 (22 %) | `results/overtake_long_x08_wpsfg2vw4wacFRG_opppath.jsonl` |
+
+```bash
+cd mppi_v3/bench
+# long (berlin: OT_MAP=berlin, layouts/berlin, OT_TLIMIT=35.4, OT_OPP_TMAX=60)
+export OT_MAP=long OT_CSV=$HOME/v3_eval/layouts/long/layouts.csv OT_TLIMIT=81.8 OT_OPP_TMAX=120
+python3 opp_path_gen.py          # 상대 경로 -> maps/long/opp_paths/ (이미 올려 둠, 다시 만들 필요 없음)
+python3 overtake_eval.py --variant x08_wpsfg2vw4wacFRG --opp path --workers 6
+python3 overtake_eval.py --variant x08_wpsfg2vw4wacFRG --opp path --summary
+```
+
+- **Berlin 출발점:** 출발 직후 박스·코너를 피하려고 `maps/berlin/waypoint.csv`와 `layouts/berlin/`의 s = 0을 옮겼습니다. 원래 파일은 `orig_start/`에 있습니다.
+- **waypoint:** 두 맵 모두 `waypoint_ocp.csv`(비용·속도 상한), `waypoint_ocp_cons.csv`(벽 간격 0.1 m OCP), `waypoint_nominal_x08.csv`(= cons × 0.8, 샘플 중심)를 씁니다.
+- **결과 jsonl:** `out/bench/`는 git에서 제외되므로 `results/`에 복사해 두었습니다.
+
 ## 4. 앞으로 할 일
 
 ### 4.1 다른 맵(berlin, long)에서 평가하기

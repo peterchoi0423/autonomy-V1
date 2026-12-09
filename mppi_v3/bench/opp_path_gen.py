@@ -54,7 +54,7 @@ def obstacle_map(oref, boxes, out_base):
     return edt, res, ox, oy, xy
 
 
-def drive_alone(map_base, path, ref, s_start, edt, res, ox, oy, extra=1.0, t_max=40.0):
+def drive_alone(map_base, path, ref, s_start, edt, res, ox, oy, extra=1.0, t_max=float(os.environ.get('OT_OPP_TMAX', '40.0'))):
     """opponent alone from the reference line at s_start: one lap (+ extra m) -> stats."""
     env = gym.make('f110_gym:f110-v0', map=map_base, map_ext='.png', num_agents=1, timestep=0.005,
                    integrator=Integrator.RK4)
@@ -114,7 +114,7 @@ def main():
     for row in OE.choose_layouts():
         L = row['layout']
         boxes = [b[:2] for b in ast.literal_eval(row['obstacles_config'])]
-        base = os.path.join(tempfile.gettempdir(), f'opp_path_L{L}')
+        base = os.path.join(tempfile.gettempdir(), f'opp_path_{OE.MAP}_L{L}')
         edt, res, ox, oy, xy = obstacle_map(rr, boxes, base)
         p = make_path(ref, xy, edt, ox, oy, res, vprof, OE.OPP['speed_factor'])
         np.savetxt(os.path.join(OUT, f'opp_L{L}.csv'), np.column_stack([p['x'], p['y'], p['v']]), delimiter=';',
