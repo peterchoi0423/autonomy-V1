@@ -14,26 +14,18 @@
    "errors": 0,
    "completed": 98,
    "collisions": 0,
-   "ratio_mean": 1.3669277909464066,
+   "ratio_mean": 1.3669277909464068,
    "passed": true
   },
-  "overtake": {
-   "n": 50,
-   "errors": 0,
-   "success": 39,
-   "collisions": 1,
-   "causes": {
-    "opponent / path search failure": 1
-   },
-   "passed": false
-  },
   "timing": {
-   "runs": 10,
-   "cycles": 4398,
-   "mean": 7.576296043656207,
-   "p95": 14.481499999999997,
-   "max": 33.7,
-   "over_25ms": 0.0031832651205093224,
+   "runs": 200,
+   "cycles": 77182,
+   "mean": 5.6286371174626195,
+   "min": 1.05,
+   "p95": 12.94,
+   "max": 31.34,
+   "over_25ms": 0.00015547666554377963,
+   "workers": 1,
    "machine": {
     "system": "Linux 6.18.33.2-microsoft-standard-WSL2",
     "cpu": "Intel(R) Core(TM) Ultra 5 228V",
@@ -41,11 +33,6 @@
     "python": "3.8.10"
    },
    "passed": true
-  },
-  "overtake_baseline": {
-   "n": 50,
-   "success": 27,
-   "collisions": 14
   }
  },
  "berlin": {
@@ -53,9 +40,9 @@
    "n": 100,
    "errors": 0,
    "completed": 100,
-   "ratio_mean": 1.2656283566058002,
+   "ratio_mean": 1.2656283566058,
    "ratio_max": 1.2889366272824918,
-   "lap_mean": 11.783,
+   "lap_mean": 11.782999999999998,
    "passed": true
   },
   "static": {
@@ -66,23 +53,15 @@
    "ratio_mean": 1.2834479054779808,
    "passed": true
   },
-  "overtake": {
-   "n": 50,
-   "errors": 0,
-   "success": 43,
-   "collisions": 7,
-   "causes": {
-    "opponent / path search failure": 7
-   },
-   "passed": false
-  },
   "timing": {
-   "runs": 10,
-   "cycles": 4994,
-   "mean": 7.60968161794153,
-   "p95": 13.756999999999989,
-   "max": 23.89,
-   "over_25ms": 0.0,
+   "runs": 200,
+   "cycles": 95305,
+   "mean": 5.385266670164209,
+   "min": 1.54,
+   "p95": 12.55,
+   "max": 45.29,
+   "over_25ms": 0.00014689680499449138,
+   "workers": 1,
    "machine": {
     "system": "Linux 6.18.33.2-microsoft-standard-WSL2",
     "cpu": "Intel(R) Core(TM) Ultra 5 228V",
@@ -99,7 +78,7 @@
    "completed": 100,
    "ratio_mean": 1.1532661290322581,
    "ratio_max": 1.1693548387096775,
-   "lap_mean": 20.020699999999998,
+   "lap_mean": 20.0207,
    "passed": true
   },
   "static": {
@@ -110,24 +89,15 @@
    "ratio_mean": 1.162466150410946,
    "passed": true
   },
-  "overtake": {
-   "n": 50,
-   "errors": 0,
-   "success": 41,
-   "collisions": 11,
-   "causes": {
-    "opponent / path search failure": 6,
-    "static / path search failure": 5
-   },
-   "passed": false
-  },
   "timing": {
-   "runs": 10,
-   "cycles": 8369,
-   "mean": 7.183140160114709,
-   "p95": 14.125999999999994,
-   "max": 43.19,
-   "over_25ms": 0.0008364201218783606,
+   "runs": 200,
+   "cycles": 160423,
+   "mean": 4.831298878589729,
+   "min": 0.9,
+   "p95": 11.86,
+   "max": 33.98,
+   "over_25ms": 0.00018077208380344465,
+   "workers": 1,
    "machine": {
     "system": "Linux 6.18.33.2-microsoft-standard-WSL2",
     "cpu": "Intel(R) Core(TM) Ultra 5 228V",

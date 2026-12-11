@@ -1,0 +1,44 @@
+{
+ "busan": {
+  "overtake": {
+   "n": 50,
+   "errors": 0,
+   "success": 39,
+   "collisions": 1,
+   "causes": {
+    "opponent / path search failure": 1
+   },
+   "passed": false
+  },
+  "overtake_baseline": {
+   "n": 50,
+   "success": 27,
+   "collisions": 14
+  }
+ },
+ "berlin": {
+  "overtake": {
+   "n": 50,
+   "errors": 0,
+   "success": 43,
+   "collisions": 7,
+   "causes": {
+    "opponent / path search failure": 7
+   },
+   "passed": false
+  }
+ },
+ "long": {
+  "overtake": {
+   "n": 50,
+   "errors": 0,
+   "success": 41,
+   "collisions": 11,
+   "causes": {
+    "opponent / path search failure": 6,
+    "static / path search failure": 5
+   },
+   "passed": false
+  }
+ }
+}
