@@ -1,13 +1,13 @@
 # 최종 제출: 샘플링 MPC(MPPI) 정적 장애물 회피와 추월
 
 Team NJS (김민준, 최성빈, 홍성웅). 이 폴더 하나에 최종 플래너, 평가 데이터, 평가 스크립트, 결과가 모두 있습니다.
-보고서의 표와 GIF는 아래 명령 하나로 다시 만들어집니다. 저장소의 다른 폴더(`mppi_v2`, `mppi_v3`, `mppi_dev`, `raceline`)는
-개발 기록이고, 최종 결과에는 쓰지 않습니다.
+보고서의 표·GIF와 3절 분석은 아래 명령 하나로 다시 만들어집니다. 저장소의 다른 폴더(`mppi_v2`, `mppi_v3`, `mppi_dev`)는
+개발 기록이고 최종 결과에는 쓰지 않습니다. `raceline/`은 최소 시간 라인 생성 코드로, 3절 분석의 OCP가 사용합니다.
 
 ## 설치
 
 ```
-git clone https://github.com/peterchoi0423/autonomy-V1.git
+git clone -b final https://github.com/peterchoi0423/autonomy-V1.git   # 기본 브랜치(main)에는 final/이 없음
 cd autonomy-V1/final
 python -m venv .venv && .venv\Scripts\activate          # Linux: source .venv/bin/activate
 pip install "setuptools==65.5.0" "wheel<0.40"            # gym 0.19.0 설치에 필요
