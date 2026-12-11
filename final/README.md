@@ -31,15 +31,15 @@ python reproduce.py --quick       # 평가마다 몇 회만: results_quick/ (파
 | ② 정적 장애물 | `eval/static.py` | 맵 3개 × 배치 100 | `results/static_<map>.jsonl` |
 | ③ 추월 | `eval/overtake.py` | 맵 3개 × 50회 | `results/overtake_<map>.jsonl` |
 | 비교 기준 | `eval/overtake.py --baseline` | 부산 50회 (F, R, G를 뺀 `wac`) | `results/overtake_busan_baseline.jsonl` |
-| 계산 시간 | `eval/timing.py` | 맵 3개 × 10회, 한 번에 하나씩 | `results/timing_<map>.jsonl` |
-| 표 | `eval/tables.py` | | `results/tables.md`, `results/summary.json` |
+| 표 | `eval/tables.py` | 계산 시간 = ①②③ 모든 실행의 모든 주기 | `results/tables.md`, `results/summary.json` |
 | GIF | `eval/gifs.py` | 성공 2개 + 맵별 첫 실패 | `results/gifs/*.gif` |
 
 - 실행은 결정적입니다(MPPI 시드 고정). 다만 numba·CPU에 따라 소수의 실행이 달라질 수 있어, 다른 PC에서는 1–2건 차이가
   날 수 있습니다.
 - 결과 파일에 이미 있는 실행은 건너뜁니다. 중간에 멈춰도 다시 실행하면 이어서 돌고, 처음부터 돌리려면 해당 jsonl을 지웁니다.
-- 병렬 수는 `--workers`(기본 4, 실행당 메모리 약 0.5 GB)입니다. 계산 시간 측정만 항상 한 번에 하나씩 돌리므로, 측정 중에는
-  다른 프로그램을 닫아 둡니다.
+- 모든 실행을 한 번에 하나씩 돌립니다(`--workers 1`, 기본). 계산 시간은 ①②③ 실행의 모든 주기(첫 주기 제외)로 집계하므로,
+  돌리는 동안 다른 프로그램을 닫고 전원을 연결해 둡니다. `--workers`를 2 이상으로 주면 판정은 같지만 표에서 계산 시간이
+  무효로 표시됩니다.
 - 실행 하나만 보려면: `python planner/run.py --map busan --obstacles "7.847,-0.156;15.264,-0.508;29.402,0.273"`
   (창에서 SPACE 일시정지, ← → 프레임 이동).
 
@@ -50,12 +50,11 @@ python reproduce.py --quick       # 평가마다 몇 회만: results_quick/ (파
 | ① 자유 주행 | 장애물 없음, 정지 출발, 1랩, MPPI 시드 0–99 | 완주율 100 %, 랩타임 비율 평균 ≤ 1.3 |
 | ② 정적 장애물 | 0.5 m 박스 3개 배치 100개, MPPI 시드 0, 정지 출발, 1랩 | 충돌률 ≤ 5 %, 랩타임 비율 평균 ≤ 1.4 |
 | ③ 추월 | ②의 배치 5개 × 출발 위치 10개, 상대는 5 m 앞에서 고정 경로를 기준 속도 ×0.5로 주행 | 성공률 ≥ 80 %, 충돌률 ≤ 10 % |
-| 계산 시간 | 거리장 + 모드 선택 + 계획, 첫 주기(JIT) 제외 | 25 ms 초과 주기 ≤ 1 % |
+| 계산 시간 | ①②③ 모든 실행의 모든 주기, 거리장 + 모드 선택 + 계획, 첫 주기(JIT) 제외 | 25 ms 초과 주기 ≤ 1 % |
 
 - 완주 = 충돌 없이 제한 시간(중심선 길이 / 2 m/s: 부산 23.2 s, Berlin 35.4 s, Long 81.8 s) 안에 1랩.
 - 랩타임 비율 = 정지 출발 1랩 / 빈 트랙 정지 출발 최소 시간(부산 7.06 s, Berlin 9.31 s, Long 17.36 s).
-- 추월 성공 = 자차 뒷바퀴가 상대 앞바퀴보다 앞선 뒤 1 s 동안 충돌 없이 유지, 1랩 안. 제한 시간은 부산 30 s, Berlin 35.4 s,
-  Long 81.8 s.
+- 추월 성공 = 자차 뒷바퀴가 상대 앞바퀴보다 앞선 뒤 1 s 동안 충돌 없이 유지, 1랩 안. 완주 상한은 세 맵 모두 30 s.
 - 상수와 기준값은 `eval/common.py` 한 곳에 있습니다.
 
 ## 폴더 구조
@@ -99,8 +98,8 @@ final/
 | 파일 | 역할 |
 | --- | --- |
 | `common.py` | 경로, 맵별 상수(최소 시간 랩, 제한 시간), 합격 기준, `run.py` 한 번 실행과 결과 파싱, Wilson 구간, 결과 파일 |
-| `free_drive.py`, `static.py`, `overtake.py`, `timing.py` | 평가 ①, ②, ③, 계산 시간 |
-| `tables.py` | 결과 파일 → `results/tables.md` (판정 표, 비교 기준, 실패 목록) |
+| `free_drive.py`, `static.py`, `overtake.py` | 평가 ①, ②, ③ (실행마다 주기별 계산 시간도 기록) |
+| `tables.py` | 결과 파일 → `results/tables.md` (판정 표, 계산 시간, 비교 기준, 실패 목록) |
 | `gifs.py` | 보고서 GIF |
 | `opp_path_gen.py` | 추월 상대 경로 생성과 단독 주행 점검 (경로는 이미 `data/`에 있음) |
 

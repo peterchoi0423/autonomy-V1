@@ -10,10 +10,13 @@ import csv
 import json
 import math
 import os
+import platform
 import re
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))            # final/eval
 FINAL = os.path.dirname(HERE)                               # final/
@@ -27,8 +30,8 @@ MAPS = ('busan', 'berlin', 'long')
 # clearance) = denominator of the lap-time ratio; time limit = centre-line length / 2 m/s (design document)
 OCP_LAP = dict(busan=7.06, berlin=9.31, long=17.36)
 T_LIMIT = dict(busan=23.2, berlin=35.4, long=81.8)
-# overtake time limit: the design document fixed 30 s for busan; the longer maps use the time limit above
-T_LIMIT_OVERTAKE = dict(busan=30.0, berlin=35.4, long=81.8)
+# overtake run limit: 30 s on every map (design document 1.3 ③)
+T_LIMIT_OVERTAKE = dict(busan=30.0, berlin=30.0, long=30.0)
 CRITERIA = dict(                                             # targets per map (design document, never averaged)
     free=dict(completion_min=1.00, ratio_max=1.3),
     static=dict(collision_max=0.05, ratio_max=1.4),
@@ -75,6 +78,9 @@ def run(map_name, tag, obstacles=(), seed=0, s0=None, opponent=None, sim_time=No
     if config:
         cmd += ['--config', config]
     cmd += ['--gif', gif, '--no-hold', *gif_args] if gif else ['--no-render']
+    log_path = os.path.join(OUT, 'log', f'out_log_{tag}.npy')
+    if os.path.exists(log_path):
+        os.remove(log_path)                     # never read cycle times of an older run with the same tag
     p = subprocess.run(cmd, capture_output=True, text=True, cwd=FINAL)
     o = p.stdout
     g = re.search(r'sim ([\d.]+)s .*gym collision=(\w+), done=(\w+)', o)
@@ -97,8 +103,32 @@ def run(map_name, tag, obstacles=(), seed=0, s0=None, opponent=None, sim_time=No
                   r'([\d.]+)\s+max ([\d.]+) ms; within 25 ms: ([\d.]+) %', o)
     if g:
         r['cycle_ms'] = dict(zip(('mean', 'median', 'p95', 'max', 'within25_pct'), map(float, g.groups())))
-    r['log'] = os.path.join(OUT, 'log', f'out_log_{tag}.npy')
+    r['log'] = log_path
+    if os.path.exists(r['log']):
+        r['cycles'] = cycles(r['log'])         # computation time of every control cycle (design document 1.4)
+    r['machine'] = machine()
     return r
+
+
+def cycles(log_path):
+    """time per control cycle [ms] = distance field + mode decision + plan; first cycle (numba JIT) excluded."""
+    log = list(np.load(log_path, allow_pickle=True))[1:]
+    return [round(r['ms'] + r['timing']['edt_ms'] + r['timing']['mode_ms'], 2) for r in log]
+
+
+def machine():
+    cpu = platform.processor()
+    try:
+        if platform.system() == 'Windows':
+            import winreg
+            k = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r'HARDWARE\DESCRIPTION\System\CentralProcessor\0')
+            cpu = winreg.QueryValueEx(k, 'ProcessorNameString')[0].strip()
+        else:
+            cpu = next((ln.split(':', 1)[1].strip() for ln in open('/proc/cpuinfo') if ln.startswith('model name')), cpu)
+    except Exception:
+        pass
+    return dict(system=f'{platform.system()} {platform.release()}', cpu=cpu, logical_cpus=os.cpu_count(),
+                python=platform.python_version())
 
 
 def load(path):
@@ -123,7 +153,7 @@ def run_all(jobs, path, workers):
         futs = {ex.submit(f): k for k, f in todo}
         for i, fut in enumerate(as_completed(futs), 1):
             k = futs[fut]
-            row = dict(key=k, **fut.result())
+            row = dict(key=k, workers=max(1, workers), **fut.result())
             done[k] = row
             with open(path, 'a', encoding='utf-8') as f:
                 f.write(json.dumps(row) + '\n')
@@ -137,7 +167,8 @@ def base_args(description):
     import argparse
     ap = argparse.ArgumentParser(description=description)
     ap.add_argument('--maps', nargs='*', default=list(MAPS), choices=MAPS)
-    ap.add_argument('--workers', type=int, default=4, help='parallel run.py processes')
+    ap.add_argument('--workers', type=int, default=1,
+                    help='parallel run.py processes (default 1: computation time is only judged on one-at-a-time runs)')
     ap.add_argument('--results', default=os.path.join(FINAL, 'results'), help='folder of the result files')
     ap.add_argument('--n', type=int, default=None, help='only the first n runs per map (quick check)')
     return ap

@@ -48,7 +48,7 @@ def main():
     labels = dict(f_n='① 자유 주행 실행 수', f_c='① 완주율', f_r='① 랩타임 비율 평균 (최대)',
                   s_n='② 정적 장애물 배치 수', s_c='② 완주율', s_col='② 충돌률', s_r='② 랩타임 비율 평균 (완주)',
                   o_n='③ 추월 실행 수', o_s='③ 추월 성공률', o_c='③ 충돌률',
-                  t_n='계산 시간 주기 수 (실행 수)', t_m='계산 시간 평균 / p95 / 최대 [ms]', t_o='25 ms 초과 주기')
+                  t_n='계산 시간 주기 수 (실행 수)', t_m='계산 시간 평균 / 최저 / 최고 / p95 [ms]', t_o='25 ms 초과 주기')
     goals = dict(f_c='100 %', f_r='≤ 1.3', s_col='≤ 5 %', s_r='≤ 1.4', o_s='≥ 80 %', o_c='≤ 10 %', t_o='≤ 1 %')
     for k in rows_:
         rows_[k] = [labels[k], goals.get(k, '—')]
@@ -121,17 +121,21 @@ def main():
         else:
             for k in ('o_n', 'o_s', 'o_c'):
                 rows_[k].append('—')
-        # computation time
-        tm, te = rows(R, f'timing_{m}.jsonl')
-        if tm:
+        # computation time: every control cycle of the ①②③ runs of this map (design document 1.3, 1.4)
+        tm = [r for f_ in (f'free_{m}.jsonl', f'static_{m}.jsonl', f'overtake_{m}.jsonl')
+              for r in rows(R, f_)[0]]
+        if tm and all('cycles' in r for r in tm):
             cyc = np.concatenate([np.array(r['cycles'], float) for r in tm])
             over = float(np.mean(cyc > 25.0))
-            s['timing'] = dict(runs=len(tm), cycles=int(len(cyc)), mean=float(cyc.mean()),
+            par = max(r.get('workers', 0) for r in tm)
+            valid = par == 1        # runs in parallel share the CPU, so their times are not valid
+            s['timing'] = dict(runs=len(tm), cycles=int(len(cyc)), mean=float(cyc.mean()), min=float(cyc.min()),
                                p95=float(np.percentile(cyc, 95)), max=float(cyc.max()), over_25ms=over,
-                               machine=tm[0]['machine'], passed=over <= C.CRITERIA['timing']['over_25ms_max'])
+                               workers=par, machine=tm[0]['machine'],
+                               passed=valid and over <= C.CRITERIA['timing']['over_25ms_max'])
             rows_['t_n'].append(f'{len(cyc)} ({len(tm)})')
-            rows_['t_m'].append(f'{cyc.mean():.1f} / {np.percentile(cyc, 95):.1f} / {cyc.max():.1f}')
-            rows_['t_o'].append(f'{100 * over:.2f} % {ok(over <= 0.01)}')
+            rows_['t_m'].append(f'{cyc.mean():.1f} / {cyc.min():.1f} / {cyc.max():.1f} / {np.percentile(cyc, 95):.1f}')
+            rows_['t_o'].append(f'{100 * over:.2f} % ' + (ok(over <= 0.01) if valid else f'무효 (병렬 {par})'))
         else:
             for k in ('t_n', 't_m', 't_o'):
                 rows_[k].append('—')
@@ -181,7 +185,7 @@ def main():
     mach = next((S[m]['timing']['machine'] for m in a.maps if 'timing' in S[m]), None)
     if mach:
         lines += ['', f"계산 시간 측정 PC: {mach['cpu']} ({mach['logical_cpus']} 논리 코어), {mach['system']}, "
-                      f"Python {mach['python']}. 한 번에 한 실행만 돌림."]
+                      f"Python {mach['python']}. ①②③의 모든 실행을 한 번에 하나씩 돌려 모든 주기(첫 주기 제외)를 집계."]
     os.makedirs(R, exist_ok=True)
     with open(os.path.join(R, 'tables.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(lines) + '\n')

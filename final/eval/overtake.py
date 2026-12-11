@@ -8,7 +8,7 @@ Start positions: 10 evenly spaced along the reference line, each moved to the ne
 between the two cars and both cars are >= 2 m from every box.
 Success: the ego's rear axle gets ahead of the opponent's front axle along the reference line and stays ahead for 1 s
 without collision, within the ego's first lap. Collision = gym contact inside the evaluation window (start -> first
-lap, or success + 1 s if later). Time limit: busan 30 s, berlin 35.4 s, long 81.8 s.
+lap, or success + 1 s if later). Time limit: 30 s on every map (design document).
 Targets per map: success >= 80 %, collision <= 10 %. Collision cause: heuristic (see judge()).
 
     cd final

@@ -10,9 +10,11 @@ Steps (each script can also be run on its own, see eval/):
   2. eval/static.py               2 static obstacles    3 maps x 100 layouts
   3. eval/overtake.py             3 overtaking          3 maps x 50 runs
   4. eval/overtake.py --baseline  baseline 'wac' (final setting without F, R, G), busan 50 runs
-  5. eval/timing.py               computation time      3 maps x 10 runs, one at a time
-  6. eval/tables.py               results/tables.md, results/summary.json
-  7. eval/gifs.py                 results/gifs/ (needs a display)
+  5. eval/tables.py               results/tables.md, results/summary.json
+                                  (computation time = every control cycle of steps 1-3)
+  6. eval/gifs.py                 results/gifs/ (needs a display)
+All runs go one at a time (--workers 1), so the computation time of every cycle is valid;
+with --workers > 1 the tables mark the computation time invalid.
 Runs already in a result file are skipped: an interrupted reproduce.py continues where it stopped.
 """
 import argparse
@@ -27,7 +29,8 @@ FINAL = os.path.dirname(os.path.abspath(__file__))
 def main():
     ap = argparse.ArgumentParser(description='all tables and GIFs of the report')
     ap.add_argument('--quick', action='store_true', help='a few runs per evaluation, into results_quick/')
-    ap.add_argument('--workers', type=int, default=4, help='parallel runs (memory: about 0.5 GB each)')
+    ap.add_argument('--workers', type=int, default=1,
+                    help='parallel runs (default 1; computation time is only valid with 1)')
     ap.add_argument('--maps', nargs='*', default=['busan', 'berlin', 'long'])
     ap.add_argument('--skip-gifs', action='store_true')
     a = ap.parse_args()
@@ -39,7 +42,6 @@ def main():
         ('static obstacles', ['eval/static.py', '--workers', str(a.workers), *q(3)]),
         ('overtaking', ['eval/overtake.py', '--workers', str(a.workers), *q(2)]),
         ('overtaking baseline', ['eval/overtake.py', '--baseline', '--workers', str(a.workers), *q(2)]),
-        ('computation time', ['eval/timing.py', *q(1)]),
         ('tables', ['eval/tables.py']),
     ] + ([] if a.skip_gifs else [('gifs', ['eval/gifs.py'])])
     t0 = time.time()
