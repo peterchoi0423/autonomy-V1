@@ -65,7 +65,8 @@ python reproduce_overtake.py      # 추월 평가(③ + 비교 기준)만 새 �
 final/
   README.md, requirements.txt
   reproduce.py            표와 GIF 전부 (위 단계를 순서대로 실행)
-  reproduce_overtake.py   추월 평가만 다시 실행하고 표 갱신 (계산 시간에 상대 예측·추월 판단 포함 이후)
+  reproduce_overtake.py   추월 평가만 다시 실행하고 표 갱신 (계산 시간에 상대 예측·추월 판단 포함 이후;
+                          상대 예측은 numba, 틈 검사 11점 좌표 변환은 배열 계산으로 같은 계산을 빠르게 함)
   config.yaml             최종 플래너 설정 (x08_wpsfg2vw4wacFRG) 하나; 모든 평가가 이 설정을 씀
   planner/                플래너 스택 (평가된 코드, 그대로)
   eval/                   평가 스크립트

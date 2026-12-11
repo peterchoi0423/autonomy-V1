@@ -104,6 +104,31 @@ class ReferenceLine:
         e = math.remainder(yaw - th, 2 * math.pi)
         return s, d, e
 
+    def to_frenet_many(self, xs, ys, s_hint, window=5.0):
+        """to_frenet(x, y, s_hint=s_hint) for many points at once: the same grid search and Newton steps on arrays
+        (identical results, one spline call per step instead of one per point). Returns [(s, d), ...]."""
+        xs, ys = np.asarray(xs, float), np.asarray(ys, float)
+        n = int(window / self.grid_ds)
+        idx = (int(round(self.wrap(s_hint) / self.grid_ds)) + np.arange(-n, n + 1)) % len(self.gs)
+        D = (self.gx[idx][None, :] - xs[:, None]) ** 2 + (self.gy[idx][None, :] - ys[:, None]) ** 2
+        s = self.gs[idx[np.argmin(D, axis=1)]]
+        for _ in range(5):
+            px, py = self.sx(s), self.sy(s)
+            tx, ty = self.sx(s, 1), self.sy(s, 1)
+            ax, ay = self.sx(s, 2), self.sy(s, 2)
+            ex, ey = xs - px, ys - py
+            g = -(ex * tx + ey * ty)
+            h = tx * tx + ty * ty - (ex * ax + ey * ay)
+            s = s - g / h
+        s = self.wrap(s)
+        t1x, t1y, px, py = self.sx(s, 1), self.sy(s, 1), self.sx(s), self.sy(s)
+        out = []
+        for q in range(len(xs)):
+            th = math.atan2(float(t1y[q]), float(t1x[q]))
+            d = -(float(xs[q]) - float(px[q])) * math.sin(th) + (float(ys[q]) - float(py[q])) * math.cos(th)
+            out.append((float(s[q]), d))
+        return out
+
     # ---------------------------------------------------------------- widths
     def _track_widths(self, map_base, occupied_pixel, step=0.02, r_max=6.0):
         with open(map_base + '.yaml', encoding='utf-8') as f:

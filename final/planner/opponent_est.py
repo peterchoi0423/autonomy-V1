@@ -13,6 +13,7 @@ OpponentTracker   : estimate of the opponent's speed, heading and yaw rate from 
 import math
 
 import numpy as np
+from numba import njit
 
 
 def opponent_visible(ego_pose, opp_pose, scan, scan_angles, det_range, occl_tol):
@@ -49,6 +50,9 @@ class OpponentTracker:
         self.ld_n = int(round(ld / ref.grid_ds))
         self.kmax = float(kmax)
         self.win = np.arange(-20, 61)
+        # compile the numba prediction now (cache=True), so no control cycle pays for it
+        _predict_line_nb(self.gx, self.gy, self.win, self.ng, self.ld_n, self.kmax,
+                         float(self.gx[0]), float(self.gy[0]), 0.0, 1.0, 0.0, 0.01, 2, 0.025)
 
     def update(self, t, x, y):
         self.hist = [h for h in self.hist if h[0] >= t - self.window - 1e-9] + [(t, x, y)]
@@ -77,7 +81,15 @@ class OpponentTracker:
         return int(idx[np.argmin((self.gx[idx] - x) ** 2 + (self.gy[idx] - y) ** 2)])
 
     def _predict_line(self, t_now, n, h):
-        """poses (x, y, psi) at t_now + j h: constant speed, pure pursuit to the reference line point ld ahead"""
+        """poses (x, y, psi) at t_now + j h: constant speed, pure pursuit to the reference line point ld ahead
+        (numba version of _predict_line_py below, same steps in the same order)."""
+        e = self.est
+        return _predict_line_nb(self.gx, self.gy, self.win, self.ng, self.ld_n, self.kmax,
+                                float(e['x']), float(e['y']), float(e['psi']), float(e['v']), float(e['t']),
+                                float(t_now), int(n), float(h))
+
+    def _predict_line_py(self, t_now, n, h):
+        """reference: the original pure-python prediction (about 6 ms per call), kept for checks"""
         e = self.est
         x, y, psi, v = e['x'], e['y'], e['psi'], max(e['v'], 0.0)
         out = np.zeros((n, 3))
@@ -112,3 +124,47 @@ class OpponentTracker:
             x = e['x'] + e['v'] / e['w'] * (np.sin(th) - math.sin(e['psi']))
             y = e['y'] - e['v'] / e['w'] * (np.cos(th) - math.cos(e['psi']))
         return np.column_stack([x, y, th])
+
+
+# ----------------------------------------------------------------------------- numba prediction
+@njit(cache=True)
+def _nearest_nb(gx, gy, x, y, i, win):
+    """index of the grid point nearest to (x, y): whole grid if i < 0, else the window i + win (first minimum)"""
+    ng = gx.shape[0]
+    best, bi = np.inf, 0
+    if i < 0:
+        for k in range(ng):
+            dd = (gx[k] - x) ** 2 + (gy[k] - y) ** 2
+            if dd < best:
+                best, bi = dd, k
+        return bi
+    for w in win:
+        k = (i + w) % ng
+        dd = (gx[k] - x) ** 2 + (gy[k] - y) ** 2
+        if dd < best:
+            best, bi = dd, k
+    return bi
+
+
+@njit(cache=True)
+def _predict_line_nb(gx, gy, win, ng, ld_n, kmax, ex, ey, epsi, ev, et, t_now, n, h):
+    """OpponentTracker._predict_line_py in numba (same sub-steps, same order)"""
+    x, y, psi, v = ex, ey, epsi, max(ev, 0.0)
+    out = np.zeros((n, 3))
+    i = -1
+    sub_h = min(h, 0.0125)
+    for j in range(n):
+        dt_tot = (t_now - et) if j == 0 else h
+        m = max(1, int(math.ceil(dt_tot / sub_h - 1e-9)))
+        dt = dt_tot / m
+        reps = m if dt_tot > 0 else 0
+        for _ in range(reps):
+            i = _nearest_nb(gx, gy, x, y, i, win)
+            k = (i + ld_n) % ng
+            dx, dy = gx[k] - x, gy[k] - y
+            kap = 2.0 * math.sin(math.atan2(dy, dx) - psi) / max(math.hypot(dx, dy), 1e-3)
+            psi += v * max(-kmax, min(kmax, kap)) * dt
+            x += v * math.cos(psi) * dt
+            y += v * math.sin(psi) * dt
+        out[j, 0], out[j, 1], out[j, 2] = x, y, psi
+    return out

@@ -10,6 +10,10 @@ overtake / follow decision. One control cycle is now timed as (design document 1
     distance field update + mode selection (static mode, opponent prediction, overtake / follow decision)
     + planning call (MPPI or follow controller, incl. re-plans);
 perception (LiDAR -> obstacle cells, ego pose, opponent visibility and state estimate) is not counted.
+Two pure-python parts of the opponent handling were made faster without changing the computation
+(planner/opponent_est.py: the 1 s raceline-convergence prediction in numba, 6 -> 0.2 ms;
+ planner/reference_line.py to_frenet_many: the 11-point projection of the gap check on arrays, 6 -> 0.6 ms,
+ bitwise identical; the numba prediction differs by <= 2e-15 m).
 Without an opponent nothing changed, so the free-driving and static results stay as they are.
 
 Steps:

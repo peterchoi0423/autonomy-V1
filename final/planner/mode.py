@@ -209,7 +209,7 @@ class OvertakeDecider:
                 sides = ()
             elif gap > self.car_l or hold['sides'] is None:
                 k_ = np.linspace(0, n_chk - 1, 11).astype(int)
-                sd = [ref.to_frenet(float(pred[j, 0]), float(pred[j, 1]), s_hint=s_o) for j in k_]
+                sd = ref.to_frenet_many([float(pred[j, 0]) for j in k_], [float(pred[j, 1]) for j in k_], s_o)
                 cs, cd = cells_sd()
                 gap_l, gap_r = pass_gaps(ref, np.array([q[0] for q in sd]), np.array([q[1] for q in sd]),
                                          cs, cd, self.car_w, self.car_l, self.cell_half)
