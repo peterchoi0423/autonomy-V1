@@ -1,2 +1,9 @@
 results_quick/
 out/
+results_fresh/
+analysis/logs/
+analysis/figs/
+analysis/devplanner/out/
+analysis/scripts/*.npy
+analysis/scripts/*.pkl
+__pycache__/

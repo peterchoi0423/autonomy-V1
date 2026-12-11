@@ -181,6 +181,22 @@ def main():
                       f"{pct(sum(r['collision_in_window'] for r in ot), len(ot))} |", '']
             S['busan']['overtake_baseline'] = dict(n=len(bl), success=sum(r['success'] for r in bl),
                                                    collisions=sum(r['collision_in_window'] for r in bl))
+    # ---------------------------------------------------------------- returned plan status (report 1.4)
+    lines += ['## 계획 상태 집계', '',
+              '`infeasible` = 유효 후보와 직전 계획이 모두 제약을 어겨 최대 예측 위반량이 가장 작은 계획을 반환한 주기.', '',
+              '| 평가 | 맵 | 주기 수 | infeasible 주기 | 비율 | infeasible이 있었던 실행 |', '| --- | --- | --- | --- | --- | --- |']
+    for ev, fn in (('자유 주행', 'free_{}.jsonl'), ('정적 회피', 'static_{}.jsonl'), ('추월', 'overtake_{}.jsonl')):
+        for m in a.maps:
+            rr, _ = rows(R, fn.format(m))
+            if not rr:
+                continue
+            tot = sum(sum((r.get('status') or {}).values()) for r in rr)
+            inf = sum((r.get('status') or {}).get('infeasible', 0) for r in rr)
+            nr = sum(1 for r in rr if (r.get('status') or {}).get('infeasible', 0))
+            lines.append(f'| {ev} | {m} | {tot} | {inf} | {100 * inf / max(tot, 1):.2f} % | {nr} / {len(rr)} |')
+            S.setdefault(m, {}).setdefault('status_infeasible', {})[ev] = dict(cycles=tot, infeasible=inf, runs=nr,
+                                                                              n=len(rr))
+    lines.append('')
     # ---------------------------------------------------------------- failures + machine
     lines += ['## 실패 실행', ''] + ([f'- {f}' for f in fails] or ['없음']) + ['']
     for m in a.maps:

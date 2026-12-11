@@ -1,3 +1,4 @@
+# Report section 3 analysis (analysis/) also needs: casadi (tested 3.8.2)
 # Python 3.9 (tested: 3.9.13 on Windows 10; the team also ran the same code on Linux).
 # gym 0.19.0 does not install with a recent setuptools / wheel; first:
 #   pip install "setuptools==65.5.0" "wheel<0.40"

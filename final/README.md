@@ -21,7 +21,9 @@ Python 3.9에서 확인했습니다. GIF는 gym 렌더 창을 녹화하므로 �
 ## 재현: 명령 하나
 
 ```
-python reproduce.py               # 전체: results/*.jsonl, results/tables.md, results/gifs/
+python reproduce.py               # 전체: results/*.jsonl, results/tables.md, results/gifs/ + 보고서 3절 분석(analysis/)
+python reproduce.py --fresh       # 같은 실행을 빈 results_fresh/에 (커밋된 results/가 있으면 기존 실행은 건너뜀)
+python reproduce.py --skip-analysis  # 평가·표·GIF만 (분석은 노트북 기준 2-3시간, casadi 필요: analysis/README.md)
 python reproduce.py --quick       # 평가마다 몇 회만: results_quick/ (파이프라인 점검, 약 10분)
 python reproduce_overtake.py      # 추월 평가(③ + 비교 기준)만 새 계측으로 다시 실행 + 표 갱신.
                                   # 구 계측 추월 결과는 results/old_timer/로 옮겨 보관, 자유 주행·정적 결과는 그대로 사용
@@ -65,6 +67,7 @@ python reproduce_overtake.py      # 추월 평가(③ + 비교 기준)만 새 �
 final/
   README.md, requirements.txt
   reproduce.py            표와 GIF 전부 (위 단계를 순서대로 실행)
+  analysis/               보고서 3절 분석(L97·L112 손실 분해, 추월 충돌 사례): run_analysis.py, analysis/README.md
   reproduce_overtake.py   추월 평가만 다시 실행하고 표 갱신 (계산 시간에 상대 예측·추월 판단 포함 이후;
                           상대 예측은 numba, 틈 검사 11점 좌표 변환은 배열 계산으로 같은 계산을 빠르게 함)
   config.yaml             최종 플래너 설정 (x08_wpsfg2vw4wacFRG) 하나; 모든 평가가 이 설정을 씀

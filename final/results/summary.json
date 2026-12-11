@@ -48,6 +48,26 @@
    "n": 50,
    "success": 27,
    "collisions": 14
+  },
+  "status_infeasible": {
+   "자유 주행": {
+    "cycles": 37411,
+    "infeasible": 2,
+    "runs": 2,
+    "n": 100
+   },
+   "정적 회피": {
+    "cycles": 39971,
+    "infeasible": 985,
+    "runs": 50,
+    "n": 100
+   },
+   "추월": {
+    "cycles": 24904,
+    "infeasible": 439,
+    "runs": 41,
+    "n": 50
+   }
   }
  },
  "berlin": {
@@ -94,6 +114,26 @@
     "python": "3.8.10"
    },
    "passed": true
+  },
+  "status_infeasible": {
+   "자유 주행": {
+    "cycles": 47421,
+    "infeasible": 0,
+    "runs": 0,
+    "n": 100
+   },
+   "정적 회피": {
+    "cycles": 48084,
+    "infeasible": 27,
+    "runs": 8,
+    "n": 100
+   },
+   "추월": {
+    "cycles": 24315,
+    "infeasible": 193,
+    "runs": 18,
+    "n": 50
+   }
   }
  },
  "long": {
@@ -141,6 +181,26 @@
     "python": "3.8.10"
    },
    "passed": true
+  },
+  "status_infeasible": {
+   "자유 주행": {
+    "cycles": 80474,
+    "infeasible": 23,
+    "runs": 18,
+    "n": 100
+   },
+   "정적 회피": {
+    "cycles": 80149,
+    "infeasible": 164,
+    "runs": 30,
+    "n": 100
+   },
+   "추월": {
+    "cycles": 35806,
+    "infeasible": 324,
+    "runs": 35,
+    "n": 50
+   }
   }
  }
 }
