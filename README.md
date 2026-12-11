@@ -3,6 +3,10 @@
 Team NJS (김민준, 최성빈, 홍성웅). MPPI planner on F1TENTH Gym: static obstacle avoidance and overtaking a slower opponent
 within a 25 ms control cycle. This repository holds the shared evaluation maps and obstacle layouts.
 
+**Final submission: [`final/`](final/README.md)** (final planner, evaluation data and scripts, results). One command
+reproduces every table and GIF of the report: `cd final && python reproduce.py`. The other folders are the development
+history.
+
 ## Evaluation maps
 
 | | Busan | Berlin | Long |

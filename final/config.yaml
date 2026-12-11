@@ -1,0 +1,125 @@
+# Final planner setting = the evaluated variant x08_wpsfg2vw4wacFRG (one setting for free driving, static obstacles
+# and overtaking). planner/run.py reads everything from here; the evaluation scripts in eval/ only pass the scenario
+# (map, boxes, start, seed, opponent path).
+#
+#   x08    sampling centre line = conservative OCP line, speed x 0.8 (files.nominal); cost / speed bound = OCP line
+#   wps    waypoint nominal around observed boxes (wpsimple.py) with fitted block steering (stack.wp_fit)
+#   fg2    gap check of the waypoint path (stack.wp_gap_check), side switch from the needed shift (wp_commit_shift)
+#   vw4    speed-tracking cost x 4 (sampling.v_weight)
+#   wac    warm start (stack.wp_warm, warm_all), fallback = previous plan (sampling.fallback_prev), side rule 'ego'
+#   F R G  overtaking: follow controller (stack.follow_ctl), opponent prediction converging to the reference line
+#          (stack.opp_pred_rl), pass-gap check with the opponent's current lateral position (stack.gap_now).
+#          F, R, G act only when there is an opponent (run.py --opponent).
+
+files:              # in data/maps/<map>/
+  reference: waypoint_ocp.csv          # reference line + speed profile (minimum-time OCP line): cost, speed bound, mode frame
+  nominal: waypoint_nominal_x08.csv    # sampling centre in the normal mode (conservative line, speed x 0.8)
+  obstacle_frame: waypoint.csv         # line in whose frame the box coordinates (s, d) of the layout files are given
+
+stack:              # module switches of the final setting (see the header)
+  wp_fit: true
+  wp_gap_check: true
+  wp_warm: true
+  warm_all: true
+  wp_commit_shift: true
+  follow_ctl: true
+  opp_pred_rl: 1.5    # [m] look-ahead of the pure-pursuit opponent prediction
+  gap_now: true
+  allow_cur_viol: false   # the 'A' element (accept plans that recover a current clearance violation): not in the final setting
+
+vehicle:            # f1tenth_gym F110Env defaults (run.py asserts they equal the gym's)
+  lf: 0.15875
+  lr: 0.17145
+  m: 3.74
+  I: 0.04712
+  mu: 1.0489
+  C_Sf: 4.718
+  C_Sr: 5.4562
+  h: 0.074
+  width: 0.31
+  length: 0.58
+  s_max: 0.4189     # gym steering limit [rad] (24.0 deg) -> |delta_req| <= min(25 deg, s_max)
+  sv_max: 3.2       # |d delta_act / dt| <= 3.2 rad/s
+  a_max_gym: 9.51   # gym speed P-controller gains (used to invert v_cmd -> a_req)
+  v_max_gym: 20.0
+  v_min_gym: -5.0
+
+planner:
+  T: 1.0              # horizon [s]
+  dt: 0.025           # prediction step  -> N = 40
+  n_blocks: 4         # inputs: 4 constant [steer, accel] blocks of 0.25 s
+  check_dt: 0.005     # collision / clearance check step
+  control_dt: 0.025   # apply u0 for one prediction step, then re-plan
+  v_ref: 7.5          # normalises the progress term
+  v_max: 7.5
+  a_max: 6.0
+  delta_max_deg: 25.0 # clipped to vehicle.s_max
+  clearance: 0.05     # body rectangle <-> occupied cells / road boundary [m]
+  alpha0_deg: 5.0     # slip-cost normalisation
+  slsqp_maxiter: 40   # (SQP planner class only; not used by the sampling planner)
+  sqp_starts: 2
+  slsqp_ftol: 1.0e-4
+  feas_tol: 1.0e-3    # max constraint violation accepted as feasible [m or m/s]
+  integration:        # rollout integration
+    dt: 0.0125        # 2 RK2 steps per 0.025 s prediction step; collision checks stay every 0.005 s (interpolated)
+    method: rk2
+    model: dynamic
+    fine_below: 2.0   # [m/s] below this speed the dynamic model integrates with 0.005 s (stiff tyre terms)
+  distance_field: global   # whole-map field, walls once + observed obstacles patched
+  obstacle_dist_cap: 2.0   # obstacle distances are exact up to this value
+  local_window: 10.0  # half-size of the planner's local distance field [m]
+
+perception:          # obstacles enter the planner only once the LiDAR has seen them
+  range: 10.0
+  wall_assoc: 0.15    # hits within this distance of a known wall are wall returns, not obstacles
+
+scenario:
+  ego_s0: 0.0
+  sim_time: 200.0     # the gym itself ends the episode after 2 laps
+  gym_timestep: 0.005
+  obstacles: []       # [s, d, length, width] [m]; run.py --obstacles overrides
+
+sampling:            # MPPI (Williams et al., ICRA 2017)
+  n_samples: 500
+  sigma_delta: 0.20   # [rad] std of the steering-request noise per input block
+  sigma_a: 4.0        # [m/s^2] std of the acceleration-request noise per block
+  lambda: 1.0         # MPPI temperature in cost units
+  c_hit: 10000.0      # indicator cost for any constraint violation
+  c_viol: 1000.0      # + proportional violation cost
+  seed: 0
+  early_stop: true    # stop a sample's rollout at its first hard-constraint violation
+  skip_checks: true   # skip intermediate collision checks when the distance-field bound proves clearance
+  speed_clip: false   # samples above the speed bound are discarded (not clipped)
+  speed_clip_margin: 0.1
+  group_hysteresis: 0.1   # cost bonus for keeping last cycle's sample group (only with an opponent)
+  selection: mppi     # weighted average of the feasible samples
+  fallback_prev: true     # no feasible sample: continue the last applied plan shifted by one step if feasible
+  fallback_brake: false
+  v_weight: 4.0       # speed-tracking cost weight
+
+mode:                # driving-mode decision (mode.py)
+  detect_range: 10.0  # obstacles considered 'ahead' up to this distance along the reference line (= LiDAR range)
+  behind_margin: 0.5  # ... and down to this far behind the ego (keeps 'avoid' while passing alongside)
+  cluster_len: 1.0    # observed cells within this s-range of the nearest one form the obstacle
+  s_margin: 0.3       # the shifted line holds d_target from obstacle start - margin to end + margin
+  ramp_len: 3.0       # length of the lateral ramp into / out of d_target [m]
+  side_rule: ego      # avoid side among the gaps the car fits: the gap centre nearest the car's current lateral position
+  pass_clearance: 0.10  # [m] free space required on each side of the car for a gap to count as passable
+  lock_side: false
+  edge_beyond: 0.1
+
+opponent:            # used only with run.py --opponent (overtake evaluation)
+  gap: 5.0            # opponent starts this far ahead of the ego along the reference line [m]
+  d0: 0.0
+  speed_factor: 0.5   # opponent path speed = 0.5 x reference speed profile (already in the opp_paths files)
+  detect_range: 10.0  # LiDAR visibility gate (= perception.range)
+  occlusion_tol: 0.4  # beam towards the opponent centre must return >= distance - tol (else hidden by a wall)
+  est_window: 0.1     # [s] quadratic LSQ fit of the observed positions -> speed, heading, yaw rate
+  coast: 0.5          # [s] keep predicting from the last estimate after the opponent is lost
+  clearance: 0.05     # required gap between the 3-circle car models
+  scan_exclude_r: 0.5 # LiDAR returns within this of the opponent centre are not added to the static obstacle map
+  overtake_range: 10.0  # follow / pass_left / pass_right groups while the opponent is ahead within this [m]
+  behind: 1.0           # ... and until it is this far behind the ego
+  lat_margin: 0.10      # pass lines: centre-to-centre lateral offset = car width + clearance + lat_margin
+  pass_gap_factor: 1.1  # pass side allowed only if the free width beside the opponent is >= 1.1 x car width
+  follow_hold: 1.0      # none -> follow only for 1 s, then decide again
