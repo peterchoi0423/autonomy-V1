@@ -26,6 +26,9 @@ OUT = os.environ.get('FINAL_OUT', os.path.join(FINAL, 'out'))  # run.py logs (ou
 sys.path.insert(0, os.path.join(FINAL, 'planner'))
 
 MAPS = ('busan', 'berlin', 'long')
+# what one control cycle's computation time covers (written into every result row):
+# distance field update + mode selection (static mode, opponent prediction, overtake / follow decision) + planning call
+TIMER = 'edt+mode+plan_call'
 # standing-start minimum lap time [s] of the empty track (CasADi / IPOPT, same vehicle model, limits and 5 cm wall
 # clearance) = denominator of the lap-time ratio; time limit = centre-line length / 2 m/s (design document)
 OCP_LAP = dict(busan=7.06, berlin=9.31, long=17.36)
@@ -99,7 +102,7 @@ def run(map_name, tag, obstacles=(), seed=0, s0=None, opponent=None, sim_time=No
     g = re.search(r'speed mean ([\d.]+) m/s, max ([\d.]+)', o)
     if g:
         r.update(v_mean=float(g.group(1)), v_max=float(g.group(2)))
-    g = re.search(r'per control cycle \(distance field \+ mode \+ plan\): mean ([\d.]+)\s+median ([\d.]+)\s+p95 '
+    g = re.search(r'per control cycle \(distance field \+ mode \+ planning\): mean ([\d.]+)\s+median ([\d.]+)\s+p95 '
                   r'([\d.]+)\s+max ([\d.]+) ms; within 25 ms: ([\d.]+) %', o)
     if g:
         r['cycle_ms'] = dict(zip(('mean', 'median', 'p95', 'max', 'within25_pct'), map(float, g.groups())))
@@ -107,13 +110,15 @@ def run(map_name, tag, obstacles=(), seed=0, s0=None, opponent=None, sim_time=No
     if os.path.exists(r['log']):
         r['cycles'] = cycles(r['log'])         # computation time of every control cycle (design document 1.4)
     r['machine'] = machine()
+    r['timer'] = TIMER
     return r
 
 
 def cycles(log_path):
-    """time per control cycle [ms] = distance field + mode decision + plan; first cycle (numba JIT) excluded."""
+    """time per control cycle [ms] = distance field update + mode selection (static mode, opponent prediction,
+    overtake / follow decision) + planning call (design document 1.4; perception not counted); first cycle excluded."""
     log = list(np.load(log_path, allow_pickle=True))[1:]
-    return [round(r['ms'] + r['timing']['edt_ms'] + r['timing']['mode_ms'], 2) for r in log]
+    return [round(r['cycle_ms'], 2) for r in log]
 
 
 def machine():

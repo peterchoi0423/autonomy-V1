@@ -23,6 +23,8 @@ Python 3.9에서 확인했습니다. GIF는 gym 렌더 창을 녹화하므로 �
 ```
 python reproduce.py               # 전체: results/*.jsonl, results/tables.md, results/gifs/
 python reproduce.py --quick       # 평가마다 몇 회만: results_quick/ (파이프라인 점검, 약 10분)
+python reproduce_overtake.py      # 추월 평가(③ + 비교 기준)만 새 계측으로 다시 실행 + 표 갱신.
+                                  # 구 계측 추월 결과는 results/old_timer/로 옮겨 보관, 자유 주행·정적 결과는 그대로 사용
 ```
 
 | 단계 | 스크립트 | 실행 수 | 결과 파일 |
@@ -50,7 +52,7 @@ python reproduce.py --quick       # 평가마다 몇 회만: results_quick/ (파
 | ① 자유 주행 | 장애물 없음, 정지 출발, 1랩, MPPI 시드 0–99 | 완주율 100 %, 랩타임 비율 평균 ≤ 1.3 |
 | ② 정적 장애물 | 0.5 m 박스 3개 배치 100개, MPPI 시드 0, 정지 출발, 1랩 | 충돌률 ≤ 5 %, 랩타임 비율 평균 ≤ 1.4 |
 | ③ 추월 | ②의 배치 5개 × 출발 위치 10개, 상대는 5 m 앞에서 고정 경로를 기준 속도 ×0.5로 주행 | 성공률 ≥ 80 %, 충돌률 ≤ 10 % |
-| 계산 시간 | ①②③ 모든 실행의 모든 주기, 거리장 + 모드 선택 + 계획, 첫 주기(JIT) 제외 | 25 ms 초과 주기 ≤ 1 % |
+| 계산 시간 | ①②③ 모든 실행의 모든 주기, 한 주기 = 거리장 갱신 + 모드 선택(정적 모드, 상대 예측, 추월/추종 판단) + 계획 호출(재계획 포함), 인식(LiDAR 셀 분류, 자차 위치, 상대 가시성·상태 추정)은 제외, 첫 주기(JIT) 제외 | 25 ms 초과 주기 ≤ 1 % |
 
 - 완주 = 충돌 없이 제한 시간(중심선 길이 / 2 m/s: 부산 23.2 s, Berlin 35.4 s, Long 81.8 s) 안에 1랩.
 - 랩타임 비율 = 정지 출발 1랩 / 빈 트랙 정지 출발 최소 시간(부산 7.06 s, Berlin 9.31 s, Long 17.36 s).
@@ -63,6 +65,7 @@ python reproduce.py --quick       # 평가마다 몇 회만: results_quick/ (파
 final/
   README.md, requirements.txt
   reproduce.py            표와 GIF 전부 (위 단계를 순서대로 실행)
+  reproduce_overtake.py   추월 평가만 다시 실행하고 표 갱신 (계산 시간에 상대 예측·추월 판단 포함 이후)
   config.yaml             최종 플래너 설정 (x08_wpsfg2vw4wacFRG) 하나; 모든 평가가 이 설정을 씀
   planner/                플래너 스택 (평가된 코드, 그대로)
   eval/                   평가 스크립트

@@ -65,7 +65,14 @@ class Driver:
         """one control cycle.
         x_pl = [X, Y, psi, v, beta, r, delta]; scan = LiDAR ranges; u_prev = last applied input;
         opp_pose = (x, y, theta) of the opponent (ideal pose; only its visibility comes from the scan).
-        -> (planner output dict, info dict: s, d, i0, mode, plan_mode, edt_ms, mode_ms, opp (log fields), opp_pred)"""
+        -> (planner output dict, info dict: s, d, i0, mode, plan_mode, edt_ms, mode_ms, plan_call_ms, cycle_ms,
+            opp (log fields), opp_pred)
+        Computation time of the cycle (design document 1.4: distance field update + mode selection + planning):
+          edt_ms       distance field update with the new cells,
+          mode_ms      static mode (normal / avoid) + opponent prediction + overtake / follow decision,
+          plan_call_ms the planning call (MPPI or follow controller, incl. its re-plans),
+          cycle_ms     = edt_ms + mode_ms + plan_call_ms.
+        Perception is not counted: LiDAR -> new cells, ego Frenet pose, opponent visibility and state estimate."""
         ref, planner, per, oc = self.ref, self.planner, self.per, self.oc
         res, ox, oy = self.res, self.ox, self.oy
         X, Y, psi = float(x_pl[0]), float(x_pl[1]), float(x_pl[2])
@@ -121,6 +128,7 @@ class Driver:
             self.s_hint_o = s_o_t
             orow = dict(opp_visible=seen, opp_s=s_o_t, opp_d=d_o_t, opp_gap=float(ref.ds_wrap(s_o_t, s_e)),
                         opp_x=xo_t, opp_y=yo_t, opp_th=tho_t, psi=psi, opp_group_active=False)
+            t_dec = time.perf_counter()                     # opponent prediction + overtake decision (mode selection)
             if tracker.valid(t):
                 pred = tracker.predict(t, self.n_chk, planner.h)
                 planner.set_opponent(pred)
@@ -132,11 +140,15 @@ class Driver:
                 plan_mode = self.overtake.decide(t, mode, s_e, s_o, d_o, pred, est, self.modes.cells_sd, self.n_chk, orow)
             else:
                 planner.set_opponent(None)
+            t_mode += (time.perf_counter() - t_dec) * 1e3
         # ---- 3. planning (follow_ctl.py: overtake phase with a deterministic follow controller, run.py --follow-ctl)
+        t_plan = time.perf_counter()
         if getattr(self, 'follow_ctl', None) is not None and isinstance(plan_mode, list) and opp_pred is not None:
             out = self.follow_ctl.plan(self, x_pl, u_prev, i0, plan_mode, s_e, opp_pred)
         else:
             out = planner.plan(x_pl, u_prev, i0, plan_mode)
+        t_plan = (time.perf_counter() - t_plan) * 1e3
         info = dict(s=s_e, d=d_e, i0=i0, mode=mode, plan_mode=plan_mode, edt_ms=t_edt, mode_ms=t_mode,
                     opp=orow, opp_pred=opp_pred)
+        info.update(plan_call_ms=t_plan, cycle_ms=t_edt + t_mode + t_plan)
         return out, info

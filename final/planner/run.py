@@ -368,6 +368,7 @@ def main():
                             mode_info=mode['info'], ms=out['ms'], viol=out['viol'], plan_clear=out['clear_min'],
                             ess=out['ess'], n_feasible=out['n_feasible'], dreq=float(u_req[0]), areq=float(u_req[1]),
                             delta=float(st[2]), timing=dict(out['timing'], edt_ms=t_edt, mode_ms=t_mode),
+                            plan_call_ms=info['plan_call_ms'], cycle_ms=info['cycle_ms'],
                             J=out['J'], pred_err=pred_err,
                             n_inclip=out.get('n_inclip', 0), n_vclip=out.get('n_vclip', 0),
                             n_vviol=out.get('n_vviol', 0), n_wviol=out.get('n_wviol', 0),
@@ -418,9 +419,9 @@ def main():
     print(f"plan time ms: mean {ms.mean():.1f}  median {np.median(ms):.1f}  p95 {np.percentile(ms, 95):.1f}  max {ms.max():.1f}"
           f"  (first plan incl. numba JIT {log[0]['ms']:.0f} ms excluded); within {pl['control_dt'] * 1e3:.0f} ms: "
           f"{np.mean(ms <= pl['control_dt'] * 1e3) * 100:.0f} %")
-    cyc = np.array([r['ms'] + r['timing']['edt_ms'] + r['timing']['mode_ms'] for r in log[1:]])
+    cyc = np.array([r['cycle_ms'] for r in log[1:]])    # distance field + mode + planning, first cycle (JIT) excluded
     tg = lambda k: np.mean([r['timing'].get(k, 0.0) for r in log[1:]])  # noqa: E731
-    print(f"per control cycle (distance field + mode + plan): mean {cyc.mean():.1f}  median {np.median(cyc):.1f}  "
+    print(f"per control cycle (distance field + mode + planning): mean {cyc.mean():.1f}  median {np.median(cyc):.1f}  "
           f"p95 {np.percentile(cyc, 95):.1f}  max {cyc.max():.1f} ms; within {pl['control_dt'] * 1e3:.0f} ms: "
           f"{np.mean(cyc <= pl['control_dt'] * 1e3) * 100:.0f} %")
     print(f"  means: distance field {tg('edt_ms'):.2f}, mode {tg('mode_ms'):.2f}, samples {tg('sample_ms'):.2f}, "

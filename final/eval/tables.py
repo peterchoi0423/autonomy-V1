@@ -129,13 +129,17 @@ def main():
             over = float(np.mean(cyc > 25.0))
             par = max(r.get('workers', 0) for r in tm)
             valid = par == 1        # runs in parallel share the CPU, so their times are not valid
+            # overtaking runs measured before the opponent prediction / overtake decision were timed are not valid
+            old_ot = sum(1 for r in rows(R, f'overtake_{m}.jsonl')[0] if r.get('timer') != C.TIMER)
+            valid = valid and old_ot == 0
             s['timing'] = dict(runs=len(tm), cycles=int(len(cyc)), mean=float(cyc.mean()), min=float(cyc.min()),
                                p95=float(np.percentile(cyc, 95)), max=float(cyc.max()), over_25ms=over,
                                workers=par, machine=tm[0]['machine'],
                                passed=valid and over <= C.CRITERIA['timing']['over_25ms_max'])
             rows_['t_n'].append(f'{len(cyc)} ({len(tm)})')
             rows_['t_m'].append(f'{cyc.mean():.1f} / {cyc.min():.1f} / {cyc.max():.1f} / {np.percentile(cyc, 95):.1f}')
-            rows_['t_o'].append(f'{100 * over:.2f} % ' + (ok(over <= 0.01) if valid else f'무효 (병렬 {par})'))
+            rows_['t_o'].append(f'{100 * over:.2f} % ' + (ok(over <= 0.01) if valid else (f'무효 (병렬 {par})' if par != 1 else
+                                                                    f'무효 (추월 {old_ot}회 구 계측)')))
         else:
             for k in ('t_n', 't_m', 't_o'):
                 rows_[k].append('—')
@@ -185,7 +189,7 @@ def main():
     mach = next((S[m]['timing']['machine'] for m in a.maps if 'timing' in S[m]), None)
     if mach:
         lines += ['', f"계산 시간 측정 PC: {mach['cpu']} ({mach['logical_cpus']} 논리 코어), {mach['system']}, "
-                      f"Python {mach['python']}. ①②③의 모든 실행을 한 번에 하나씩 돌려 모든 주기(첫 주기 제외)를 집계."]
+                      f"Python {mach['python']}. ①②③의 모든 실행을 한 번에 하나씩 돌려 모든 주기(첫 주기 제외)의 거리장 갱신 + 모드 선택 + 계획 시간을 집계."]
     os.makedirs(R, exist_ok=True)
     with open(os.path.join(R, 'tables.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(lines) + '\n')
