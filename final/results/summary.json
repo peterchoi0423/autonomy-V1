@@ -17,14 +17,24 @@
    "ratio_mean": 1.3669277909464068,
    "passed": true
   },
+  "overtake": {
+   "n": 50,
+   "errors": 0,
+   "success": 39,
+   "collisions": 1,
+   "causes": {
+    "opponent / path search failure": 1
+   },
+   "passed": false
+  },
   "timing": {
-   "runs": 200,
-   "cycles": 77182,
-   "mean": 5.6286371174626195,
+   "runs": 250,
+   "cycles": 102036,
+   "mean": 5.698239836920301,
    "min": 1.05,
-   "p95": 12.94,
-   "max": 31.34,
-   "over_25ms": 0.00015547666554377963,
+   "p95": 12.78,
+   "max": 51.7,
+   "over_25ms": 0.001058449958838057,
    "workers": 1,
    "machine": {
     "system": "Linux 6.18.33.2-microsoft-standard-WSL2",
@@ -33,6 +43,11 @@
     "python": "3.8.10"
    },
    "passed": true
+  },
+  "overtake_baseline": {
+   "n": 50,
+   "success": 27,
+   "collisions": 14
   }
  },
  "berlin": {
@@ -53,14 +68,24 @@
    "ratio_mean": 1.2834479054779808,
    "passed": true
   },
+  "overtake": {
+   "n": 50,
+   "errors": 0,
+   "success": 43,
+   "collisions": 7,
+   "causes": {
+    "opponent / path search failure": 7
+   },
+   "passed": false
+  },
   "timing": {
-   "runs": 200,
-   "cycles": 95305,
-   "mean": 5.385266670164209,
-   "min": 1.54,
-   "p95": 12.55,
-   "max": 45.29,
-   "over_25ms": 0.00014689680499449138,
+   "runs": 250,
+   "cycles": 119570,
+   "mean": 5.551886844526219,
+   "min": 1.52,
+   "p95": 12.49,
+   "max": 58.31,
+   "over_25ms": 0.0005937944300409802,
    "workers": 1,
    "machine": {
     "system": "Linux 6.18.33.2-microsoft-standard-WSL2",
@@ -89,14 +114,25 @@
    "ratio_mean": 1.162466150410946,
    "passed": true
   },
+  "overtake": {
+   "n": 50,
+   "errors": 0,
+   "success": 41,
+   "collisions": 11,
+   "causes": {
+    "opponent / path search failure": 6,
+    "static / path search failure": 5
+   },
+   "passed": false
+  },
   "timing": {
-   "runs": 200,
-   "cycles": 160423,
-   "mean": 4.831298878589729,
+   "runs": 250,
+   "cycles": 196179,
+   "mean": 5.255365049266232,
    "min": 0.9,
-   "p95": 11.86,
-   "max": 33.98,
-   "over_25ms": 0.00018077208380344465,
+   "p95": 12.43,
+   "max": 60.1,
+   "over_25ms": 0.0010500614234958889,
    "workers": 1,
    "machine": {
     "system": "Linux 6.18.33.2-microsoft-standard-WSL2",
